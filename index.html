@@ -268,7 +268,7 @@ async function askAI() {
     const q = document.getElementById('ai-q-box').value.trim();
     const out = document.getElementById('ai-res-box');
 
-    if (!key) return alert("⚠️ আগে ওপরে আপনার AIzaSy... দিয়ে শুরু হওয়া Gemini API Key পেস্ট করুন!");
+    if (!key) return alert("⚠️ আগে ওপরে আপনার Gemini API Key পেস্ট করুন!");
     if (!q) return alert("⚠️ আগে আপনার প্রশ্নটি লিখুন!");
 
     localStorage.setItem('gemini_api_key', key);
@@ -291,7 +291,7 @@ async function askAI() {
         if (data.error) {
             localStorage.removeItem('gemini_api_key');
             resetApiKey();
-            out.innerHTML = `<div class="fail">❌ API Key ভুল বা বাতিল হয়েছে (${data.error.message})। Google AI Studio থেকে 'AIzaSy...' দিয়ে শুরু হওয়া নতুন Key দিন।</div>`;
+            out.innerHTML = `<div class="fail">❌ API সমস্যা: ${data.error.message}</div>`;
         } else {
             const rawText = data.candidates.content.parts.text;
             const ans = rawText.replace(/\n/g, "<br>");
@@ -301,6 +301,7 @@ async function askAI() {
         out.innerHTML = `<div class="fail">❌ ত্রুটি: ${e.message}</div>`;
     }
 }
+
 
 
 
