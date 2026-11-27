@@ -279,34 +279,27 @@ async function askAI() {
     const prompt = "You are a strict, dedicated AI Trading Master teaching a Bengali student from zero to pro-advanced. Answer in simple Bengali (with English terms explained), give a real-life shop/market example, and a practical trading example.\n\nQuestion: " + q;
     
     const d = String.fromCharCode(104,116,116,112,115,58,47,47,103,101,110,101,114,97,116,105,118,101,108,97,110,103,117,97,103,101,46,103,111,111,103,108,101,97,112,105,115,46,99,111,109);
-    const url = d + "/v1beta/models/gemini-3.8-flash:generateContent?key=" + encodeURIComponent(key);
+    const models = ["gemini-3.8-flash", "gemini-3.8-flash-lite", "gemini-3.0-flash"];
 
-    try {
-        const res = await fetch(url, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
-        });
-        const data = await res.json();
-        if (data.error) {
-            localStorage.removeItem('gemini_api_key');
-            resetApiKey();
-            out.innerHTML = `<div class="fail">❌ API সমস্যা: ${data.error.message}</div>`;
-             } else if (data.candidates && data.candidates[0] && data.candidates[0].content) {
-         const rawText = data.candidates[0].content.parts[0].text;
-         const ans = rawText.replace(/\n/g, "<br>");
-         out.innerHTML = `<div class="pass" style="color:var(--text); background:#0b1120;"><strong>🎓 AI Master-এর ব্যাখ্যা:</strong><br><br>${ans}</div>`;
-     } else {
-         out.innerHTML = `<div class="fail">⚠️ সার্ভার থেকে অপ্রত্যাশিত উত্তর এসেছে: ${JSON.stringify(data)}</div>`;
-     }
-    } catch (e) {
-        out.innerHTML = `<div class="fail">❌ ত্রুটি: ${e.message}</div>`;
+    for (let m of models) {
+        const url = d + "/v1beta/models/" + m + ":generateContent?key=" + encodeURIComponent(key);
+        try {
+            const res = await fetch(url, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+            });
+            const data = await res.json();
+            if (data.candidates && data.candidates.content) {
+                const rawText = data.candidates.content.parts.text;
+                const ans = rawText.replace(/\n/g, "<br>");
+                out.innerHTML = `<div class="pass" style="color:var(--text); background:#0b1120;"><strong>🎓 AI Master-এর ব্যাখ্যা:</strong><br><br>${ans}</div>`;
+                return;
+            }
+        } catch (e) {}
     }
+    out.innerHTML = `<div class="fail">⏳ সার্ভার এই মুহূর্তে অতিরিক্ত ব্যস্ত। ১০ সেকেন্ড পর আবার বাটনে চাপ দিন!</div>`;
 }
-
-
-
-
 function grade(id) {
     const c = chapters.find(x => x.id === id);
     let right = 0;
