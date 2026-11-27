@@ -254,7 +254,8 @@ async function runGemini(promptText) {
     if (document.getElementById('api-wrap')) document.getElementById('api-wrap').style.display = 'none';
     if (document.getElementById('api-ok')) document.getElementById('api-ok').style.display = 'block';
 
-    const host = "https:/" + "/://googleapis.com";
+    const host = String.fromCharCode(104,116,116,112,115,58,47,47,103,101,110,101,114,97,116,105,118,101,108,97,110,103,117,97,103,101,46,103,111,111,103,108,101,97,112,105,115,46,99,111,109,47,118,49,98,101,116,97,47,109,111,100,101,108,115,47);
+
     const models = ["gemini-4-hydrogen", "gemini-3.8-flash", "gemini-2.5-flash"];
     let lastErr = "";
 
