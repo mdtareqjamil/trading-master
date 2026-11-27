@@ -55,37 +55,80 @@
 <script>
 const eBook = [
     {
-        id: 1, phase: "Phase 1: Financial Market Foundation (১ মাস)", title: "অধ্যায় ১: মার্কেটের ধরন ও মার্কেট পার্টিসিপেন্টস", unlocked: true, done: false, score: 0, tb: "", hw: "",
-        rev: "এটি বইয়ের প্রথম অধ্যায়। আজ আমরা একদম শূন্য (Zero) থেকে শুরু করছি।",
-        theory: `<p><strong>Financial Market-এর ৫টি ধরন:</strong><br>• <strong>Stock Market:</strong> কোম্পানির শেয়ার কেনাবেচা (Apple, Tesla)।<br>• <strong>Forex Market:</strong> এক দেশের মুদ্রার বিপরীতে অন্য দেশের মুদ্রা (EUR/USD) কেনাবেচা। এটি বিশ্বের সবচেয়ে বড় মার্কেট।<br>• <strong>Crypto Market:</strong> ডিজিটাল মুদ্রা (Bitcoin, Ethereum), যা ২৪/৭ খোলা থাকে।<br>• <strong>Commodity Market:</strong> প্রাকৃতিক সম্পদ যেমন—সোনা (Gold), রুপা (Silver), তেল (Crude Oil)।<br>• <strong>Indices:</strong> দেশের সেরা কোম্পানিগুলোর গড় পারফরম্যান্স সূচক (S&P 500)।</p><p style="margin-top:8px;"><strong>Market Participants:</strong> Central Banks, Institutional Banks, Hedge Funds, Market Makers (যারা Liquidity দেয়) এবং Retail Traders (সাধারণ ট্রেডার)।</p>`,
-        real: `<p>কাঁচাবাজারে বড় আড়তদাররা হলো <strong>Institutional Banks/Market Makers</strong>, যারা পণ্যের দাম ঠিক করে। আর আমরা যারা ১–২ কেজি সবজি কিনি, তারা হলাম <strong>Retail Traders</strong>।</p>`,
-        prac: `<p>বড় ব্যাংকগুলো (Smart Money) যখন EUR/USD কিনতে শুরু করে, তখন চার্টে বড় সবুজ ক্যান্ডেল তৈরি হয়। Retail ট্রেডারদের কাজ হলো তাদের সাথে ট্রেড নেওয়া।</p>`,
-        vid: `<p>YouTube সার্চ: <strong>"How Financial Markets Work & Market Participants"</strong> (00:00 - 04:30)।</p>`,
-        mind: `<p><strong>⚠️ Trap Alert:</strong> Retail ট্রেডাররা বড় ব্যাংকগুলোর বিপরীতে ট্রেড নিয়ে লস করে।</p>`,
-        hwPrompt: "Homework: Stock, Forex, Crypto এবং Commodity—এই ৪টি মার্কেটের ১টি করে উদাহরণ ও Market Maker-এর কাজ লিখুন।",
+        id: 1, phase: "Phase 1: Financial Market Foundation (১ মাস)", title: "অধ্যায় ১: Financial Market কী, এর ৫টি ধরন ও Market Participants", unlocked: true, done: false, score: 0, tb: "", hw: "",
+        rev: "এটি আমাদের মাস্টার বইয়ের প্রথম অধ্যায়। আজ আমরা একদম শূন্য (Zero) থেকে ফিন্যান্সিয়াল মার্কেটের মূল ভিত্তি শিখব।",
+        theory: `
+            <p><strong>Financial Market (ফিন্যান্সিয়াল মার্কেট) কী?</strong><br>
+            যে ডিজিটাল বা বাস্তব বাজারে ক্রেতা (Buyer) এবং বিক্রেতা (Seller) বিভিন্ন আর্থিক সম্পদ বা <strong>Asset (অ্যাসেট)</strong> কেনাবেচা করে, তাকে Financial Market বলে।</p>
+            
+            <p style="margin-top:10px;"><strong>Financial Market-এর প্রধান ৫টি ধরন (Segments):</strong></p>
+            <ul style="margin-left:18px; margin-top:5px;">
+                <li><strong>১. Stock Market (শেয়ার বাজার):</strong> বড় পাবলিক কোম্পানির মালিকানার ছোট অংশকে Share বা Stock বলে (যেমন: Apple, Tesla)। এটি সপ্তাহে ৫ দিন নির্দিষ্ট অফিসিয়াল সময়ে খোলা থাকে।</li>
+                <li><strong>২. Forex Market (বৈদেশিক মুদ্রা বাজার):</strong> এক দেশের মুদ্রার বিপরীতে অন্য দেশের মুদ্রা জোড়ায় (Currency Pair, যেমন: <em>EUR/USD</em>) কেনাবেচা হয়। প্রতিদিন প্রায় ৭.৫ ট্রিলিয়ন ডলার লেনদেন হওয়ায় এটি <strong>বিশ্বের সবচেয়ে বড় মার্কেট</strong> এবং ক্রেতা-বিক্রেতা সবচেয়ে বেশি থাকায় এখানে <strong>Liquidity (তারল্য — দ্রুত কেনাবেচার ক্ষমতা) সবচেয়ে বেশি</strong>। এটি সপ্তাহে ৫ দিন ২৪ ঘণ্টা খোলা থাকে।</li>
+                <li><strong>৩. Crypto Market (ক্রিপ্টোকারেন্সি বাজার):</strong> ইন্টারনেট ও ব্লকচেইন নির্ভর ডিজিটাল মুদ্রা (যেমন: Bitcoin, Ethereum)। এটি কোনো সরকার নিয়ন্ত্রণ করে না এবং <strong>সপ্তাহে ৭ দিন ২৪ ঘণ্টাই খোলা থাকে</strong>। এর Volatility (দামের ওঠানামা) সবচেয়ে বেশি।</li>
+                <li><strong>৪. Commodity Market (পণ্য বাজার):</strong> প্রাকৃতিক কাঁচামাল যেমন—সোনা (Gold - XAU/USD), রুপা (Silver) ও অপরিশোধিত তেল (Crude Oil) এখানে কেনাবেচা হয়।</li>
+                <li><strong>৫. Indices (সূচক বা ইনডেক্স):</strong> একটি দেশের সেরা কিছু কোম্পানির শেয়ারের গড় পারফরম্যান্স মাপার সূচক (যেমন: আমেরিকার সেরা ৫০০ কোম্পানির সূচক <strong>S&P 500</strong> এবং সেরা ১০০ টেক কোম্পানির সূচক <strong>NASDAQ 100</strong>)।</li>
+            </ul>
+
+            <p style="margin-top:10px;"><strong>Market Participants (বাজারে কারা ট্রেড করে?):</strong></p>
+            <ul style="margin-left:18px; margin-top:5px;">
+                <li><strong>Central & Institutional Banks:</strong> দেশের কেন্দ্রীয় ব্যাংক ও বড় বাণিজ্যিক ব্যাংক যারা সবচেয়ে বেশি মূলধন খাটিয়ে বাজারের মূল ট্রেন্ড তৈরি করে।</li>
+                <li><strong>Hedge Funds:</strong> বড় প্রাতিষ্ঠানিক বিনিয়োগকারী সংস্থা।</li>
+                <li><strong>Market Makers:</strong> যারা বাজারে সবসময় ক্রেতা ও বিক্রেতার জোগান (Liquidity) নিশ্চিত করে।</li>
+                <li><strong>Retail Traders:</strong> আমাদের মতো সাধারণ ব্যক্তিগত ট্রেডার, যারা অল্প পুঁজি নিয়ে ট্রেড করে।</li>
+            </ul>
+
+            <table style="width:100%; border-collapse:collapse; margin-top:10px; font-size:0.85rem;">
+                <tr style="background:#0b1120; color:#10b981;"><th style="border:1px solid #334155; padding:6px;">ইংরেজি শব্দ</th><th style="border:1px solid #334155; padding:6px;">সহজ বাংলা অর্থ</th></tr>
+                <tr><td style="border:1px solid #334155; padding:6px;">Asset (অ্যাসেট)</td><td style="border:1px solid #334155; padding:6px;">সম্পদ (যা কেনাবেচা করা যায়, যেমন: শেয়ার, সোনা, ডলার)</td></tr>
+                <tr><td style="border:1px solid #334155; padding:6px;">Liquidity (লিকুইডিটি)</td><td style="border:1px solid #334155; padding:6px;">তারল্য (বাজারে ক্রেতা-বিক্রেতা বেশি থাকায় কত দ্রুত কেনাবেচা করা যায়)</td></tr>
+                <tr><td style="border:1px solid #334155; padding:6px;">Volatility (ভোলাটিলিটি)</td><td style="border:1px solid #334155; padding:6px;">অস্থিরতা (কোনো সম্পদের দাম কত দ্রুত ও কত বেশি ওঠানামা করে)</td></tr>
+            </table>
+        `,
+        real: `<p><strong>কাঁচাবাজার ও মানি এক্সচেঞ্জের উদাহরণ:</strong><br>১. কাঁচাবাজারে বড় আড়তদাররা হলো <strong>Institutional Banks/Market Makers</strong>, যারা পণ্যের দাম ঠিক করে এবং সবসময় মাল সরবরাহ করে। আর আমরা যারা ১–২ কেজি সবজি কিনি, তারা হলাম <strong>Retail Traders</strong>।<br>২. আপনি মানি এক্সচেঞ্জ থেকে ১ ডলার = ১২০ টাকা দরে ১,০০০ ডলার কিনলেন (খরচ ১,২০,০০০ টাকা)। ১ মাস পর ডলারের দাম ১ ডলার = ১২৫ টাকা হলে বিক্রি করে পেলেন ১,২৫,০০০ টাকা—নিট লাভ <strong>৫,০০০ টাকা</strong>। এটিই বাস্তব Forex Trading।</p>`,
+        prac: `<p><strong>মার্কেট প্র্যাকটিক্যাল:</strong> চার্টে যখন বড় ব্যাংকগুলো (Smart Money) EUR/USD বা Gold কিনতে শুরু করে, তখন বিশাল সবুজ ক্যান্ডেল তৈরি হয়। Retail ট্রেডার হিসেবে আমাদের কাজ হলো ব্যাংকগুলোর বিপরীতে না গিয়ে তাদের ট্রেন্ডের সাথে ট্রেড নেওয়া।</p>`,
+        vid: `<p>YouTube-এ সার্চ করুন: <strong>"How Financial Markets Work & Market Participants"</strong><br>• <strong>00:00 - 02:30:</strong> ৫টি মার্কেটের কাজ ও পার্থক্য দেখুন।<br>• <strong>02:31 - 04:30:</strong> ব্যাংক ও মার্কেট মেকাররা কীভাবে Liquidity দেয় তা বুঝুন।</p>`,
+        mind: `<p><strong>⚠️ Trader's Mindset & Trap Alert:</strong> নতুন ট্রেডাররা না বুঝেই বড় ব্যাংকগুলোর বিপরীতে ট্রেড নিয়ে লস করে এবং একসাথে সব মার্কেটে লাফালাফি করে। শুরুতে যেকোনো ১টি বা ২টি মার্কেটে গভীর দক্ষতা অর্জন করুন।</p>`,
+        hwPrompt: "Homework: Stock, Forex, Crypto এবং Commodity—এই ৪টি মার্কেটের ১টি করে উদাহরণ, Forex-এ কেন Liquidity সবচেয়ে বেশি এবং Market Maker-এর কাজ লিখুন।",
         quiz: [
-            { q: "১. বিশ্বের সবচেয়ে বড় এবং সর্বোচ্চ Liquidity সম্পন্ন মার্কেট কোনটি?", opt: ["Stock Market", "Forex Market", "Crypto Market", "Commodity"], a: 1 },
-            { q: "২. বাজারে সবচেয়ে বেশি মূলধন খাটিয়ে দাম নিয়ন্ত্রণ করে কারা?", opt: ["Retail Traders", "Central & Commercial Banks", "Students", "Small Brokers"], a: 1 },
-            { q: "৩. S&P 500 নিচের কোনটির উদাহরণ?", opt: ["Crypto", "Commodity", "Index", "Currency Pair"], a: 2 },
-            { q: "৪. সপ্তাহে ৭ দিন ২৪ ঘণ্টা খোলা থাকে কোন মার্কেট?", opt: ["Stock", "Forex", "Crypto", "Commodity"], a: 2 }
+            { q: "১. বিশ্বের সবচেয়ে বড় এবং সর্বোচ্চ Liquidity সম্পন্ন মার্কেট কোনটি?", opt: ["Stock Market", "Forex Market", "Crypto Market", "Commodity Market"], a: 1 },
+            { q: "২. বাজারে সবচেয়ে বেশি মূলধন খাটিয়ে মূল ট্রেন্ড বা দাম নিয়ন্ত্রণ করে কারা?", opt: ["Retail Traders", "Central & Commercial Banks", "Students", "Small Brokers"], a: 1 },
+            { q: "৩. আমেরিকার সেরা ৫০০টি কোম্পানির গড় পারফরম্যান্স মাপার সূচক S&P 500 নিচের কোনটির উদাহরণ?", opt: ["Crypto", "Commodity", "Index", "Currency Pair"], a: 2 },
+            { q: "৪. কোন মার্কেটটি সপ্তাহে ৭ দিন ২৪ ঘণ্টাই খোলা থাকে?", opt: ["Stock Market", "Forex Market", "Crypto Market", "Commodity Market"], a: 2 }
         ]
     },
     {
         id: 2, phase: "Phase 1: Financial Market Foundation (১ মাস)", title: "অধ্যায় ২: অর্থনৈতিক পরিভাষা (Inflation, Interest Rate, GDP) ও ব্রোকার", unlocked: false, done: false, score: 0, tb: "", hw: "",
-        rev: "অধ্যায় ১-এ আমরা ৫টি মার্কেট এবং মার্কেট পার্টিসিপেন্টস সম্পর্কে শিখেছি।",
-        theory: `<p><strong>Inflation (মুদ্রাস্ফীতি):</strong> জিনিসপত্রের দাম বেড়ে যাওয়া ও টাকার মান কমে যাওয়া।<br><strong>Interest Rate (সুদের হার):</strong> সুদের হার বাড়লে ওই দেশের মুদ্রার দাম সাধারণত বাড়ে।<br><strong>GDP:</strong> দেশের মোট অর্থনৈতিক উৎপাদনের হিসাব।<br><strong>ব্রোকার ও প্ল্যাটফর্ম:</strong> রেগুলেটেড Broker, চার্টের জন্য TradingView এবং ট্রেডের জন্য MetaTrader (MT4/MT5)।</p>`,
-        real: `<p>দেশে মুদ্রাস্ফীতি বাড়লে আগে ১০০ টাকায় যে চাল পাওয়া যেত, এখন তা কিনতে ১২০ টাকা লাগে। তা নিয়ন্ত্রণ করতে কেন্দ্রীয় ব্যাংক সুদের হার বাড়িয়ে দেয়।</p>`,
-        prac: `<p>আমেরিকার কেন্দ্রীয় ব্যাংক (FED) Interest Rate বাড়ালে US Dollar (USD) শক্তিশালী হয় এবং Gold-এর দাম সাধারণত কমে যায়।</p>`,
-        vid: `<p>YouTube সার্চ: <strong>"How Interest Rates and Inflation Affect Forex and Gold"</strong> (00:00 - 05:00)।</p>`,
-        mind: `<p><strong>⚠️ Trap Alert:</strong> আনরেগুলেটেড ব্রোকারে কখনো টাকা জমা দেবেন না।</p>`,
-        hwPrompt: "Homework: Inflation বাড়লে কেন্দ্রীয় ব্যাংক সুদের হার বাড়ায় নাকি কমায় এবং কেন? লিখুন।",
+        rev: "অধ্যায় ১-এ আমরা Financial Market-এর ৫টি ধরন, Liquidity, Volatility এবং Market Participants সম্পর্কে বিস্তারিত শিখেছি।",
+        theory: `
+            <p><strong>অর্থনৈতিক পরিভাষা (Economic Terms):</strong></p>
+            <ul style="margin-left:18px; margin-top:5px;">
+                <li><strong>১. Inflation (মুদ্রাস্ফীতি):</strong> বাজারে জিনিসপত্রের দাম বেড়ে যাওয়া এবং টাকার ক্রয়ক্ষমতা (মান) কমে যাওয়াকে Inflation বলে।</li>
+                <li><strong>২. Interest Rate (সুদের হার):</strong> দেশের কেন্দ্রীয় ব্যাংক (যেমন আমেরিকার FED) যে হারে সুদ নির্ধারণ করে। দেশে Inflation খুব বেড়ে গেলে তা নিয়ন্ত্রণ করতে কেন্দ্রীয় ব্যাংক <strong>Interest Rate বাড়িয়ে দেয়</strong>। আর সুদের হার বাড়লে ওই দেশের মুদ্রার (Currency) মান সাধারণত <strong>শক্তিশালী হয় (বাড়ে)</strong>।</li>
+                <li><strong>৩. GDP (Gross Domestic Product):</strong> একটি দেশের অভ্যন্তরে নির্দিষ্ট সময়ে উৎপাদিত সব পণ্য ও সেবার মোট আর্থিক মূল্য। GDP বাড়লে দেশের অর্থনীতি শক্তিশালী হয়।</li>
+                <li><strong>৪. Demand & Supply (চাহিদা ও যোগান):</strong> বাজারে পণ্যের চাহিদা (Demand) বাড়লে দাম বাড়ে, আর যোগান (Supply) বেশি হলে দাম কমে।</li>
+            </ul>
+
+            <p style="margin-top:10px;"><strong>ব্রোকার ও ট্রেডিং প্ল্যাটফর্ম:</strong></p>
+            <ul style="margin-left:18px; margin-top:5px;">
+                <li><strong>Broker (ব্রোকার):</strong> সাধারণ ট্রেডার এবং মূল মার্কেটের মধ্যে মধ্যস্থতাকারী লাইসেন্সপ্রাপ্ত প্রতিষ্ঠান।</li>
+                <li><strong>TradingView:</strong> বিশ্বের সবচেয়ে জনপ্রিয় ওয়েবসাইট ও অ্যাপ, যেখানে লাইভ চার্ট বিশ্লেষণ (Chart Analysis) করা হয়।</li>
+                <li><strong>MetaTrader (MT4 / MT5):</strong> যে সফটওয়্যারের মাধ্যমে আসল বা ডেমো ট্রেড (Buy/Sell অর্ডার) এক্সিকিউট করা হয়।</li>
+            </ul>
+        `,
+        real: `<p><strong>দোকান ও ব্যাংকের উদাহরণ:</strong> দেশে মুদ্রাস্ফীতি (Inflation) বাড়লে আগে ১০০ টাকায় যে চাল পাওয়া যেত, এখন তা কিনতে ১২০ টাকা লাগে। মানুষ যাতে অতিরিক্ত খরচ কমিয়ে ব্যাংকে টাকা জমা রাখে, সেজন্য কেন্দ্রীয় ব্যাংক সুদের হার (Interest Rate) বাড়িয়ে দেয়।</p>`,
+        prac: `<p><strong>মার্কেট প্র্যাকটিক্যাল:</strong> আমেরিকার কেন্দ্রীয় ব্যাংক (FED) যখন সুদের হার বাড়ায়, তখন বিদেশি বিনিয়োগকারীরা বেশি মুনাফার আশায় US Dollar (USD) কিনতে শুরু করে—ফলে USD শক্তিশালী হয় এবং বিপরীতে Gold (XAU/USD)-এর দাম কমে যায়।</p>`,
+        vid: `<p>YouTube-এ সার্চ করুন: <strong>"How Interest Rates and Inflation Affect Forex and Gold"</strong> (00:00 - 05:00)।</p>`,
+        mind: `<p><strong>⚠️ Trader's Mindset & Trap Alert:</strong> কখনোই আনরেগুলেটেড (Unregulated) বা ভুয়া ব্রোকারে বেশি বোনাসের লোভে টাকা জমা দেবেন না। আসল টাকা দেওয়ার আগে MT4/MT5 ডেমো অ্যাকাউন্টে অনুশীলন করুন।</p>`,
+        hwPrompt: "Homework: Inflation বাড়লে কেন্দ্রীয় ব্যাংক সুদের হার (Interest Rate) বাড়ায় নাকি কমায় এবং এর ফলে ওই দেশের মুদ্রার ওপর কী প্রভাব পড়ে? বিস্তারিত লিখুন।",
         quiz: [
-            { q: "১. কেন্দ্রীয় ব্যাংক Interest Rate বাড়ালে ওই দেশের মুদ্রার মান সাধারণত কী হয়?", opt: ["কমে যায়", "শক্তিশালী হয় (বাড়ে)", "স্থির থাকে", "শূন্য হয়"], a: 1 },
+            { q: "১. কোনো দেশের কেন্দ্রীয় ব্যাংক Interest Rate বাড়ালে ওই দেশের মুদ্রার মান সাধারণত কী হয়?", opt: ["কমে যায়", "শক্তিশালী হয় (বাড়ে)", "স্থির থাকে", "শূন্য হয়ে যায়"], a: 1 },
             { q: "২. জিনিসপত্রের দাম বেড়ে যাওয়া ও মুদ্রার ক্রয়ক্ষমতা কমে যাওয়াকে কী বলে?", opt: ["GDP", "Liquidity", "Inflation", "Spread"], a: 2 },
-            { q: "৩. চার্ট বিশ্লেষণ করার জন্য বিশ্বের সবচেয়ে জনপ্রিয় প্ল্যাটফর্ম কোনটি?", opt: ["TradingView", "Photoshop", "Excel", "VLC"], a: 0 },
+            { q: "৩. লাইভ চার্ট বিশ্লেষণ করার জন্য বিশ্বের সবচেয়ে জনপ্রিয় প্ল্যাটফর্ম কোনটি?", opt: ["TradingView", "Photoshop", "Excel", "VLC"], a: 0 },
             { q: "৪. একটি দেশের সামগ্রিক অর্থনৈতিক উৎপাদনের মাপকাঠি কোনটি?", opt: ["CPI", "GDP", "Pips", "Lot"], a: 1 }
         ]
     },
+
     {
         id: 3, phase: "Phase 2: Market & Trading Knowledge (১–২ মাস)", title: "অধ্যায় ৩: ট্রেডিং স্টাইল, Pips, Lot Size, Leverage ও অর্ডারের ধরন", unlocked: false, done: false, score: 0, tb: "", hw: "",
         rev: "Phase 1-এ আমরা মার্কেটের ধরন, Inflation, Interest Rate এবং TradingView/MT5 সম্পর্কে শিখেছি।",
