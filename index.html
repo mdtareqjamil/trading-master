@@ -29,7 +29,7 @@
         th { background: var(--bg); color: var(--accent); }
         .q-box { background: var(--bg); padding: 12px; border-radius: 6px; margin-bottom: 10px; border: 1px solid var(--border); }
         .opt { display: block; margin: 6px 0; cursor: pointer; font-size: 0.88rem; }
-        textarea, input[type="password"] { width: 100%; padding: 10px; background: var(--bg); border: 1px solid var(--border); border-radius: 6px; color: var(--text); margin-top: 6px; font-size: 0.88rem; }
+        textarea { width: 100%; padding: 10px; background: var(--bg); border: 1px solid var(--border); border-radius: 6px; color: var(--text); margin-top: 6px; font-size: 0.88rem; }
         .btn { background: var(--accent); color: #fff; border: none; padding: 10px 15px; border-radius: 6px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 8px; font-size: 0.9rem; }
         .btn-sm { width: auto; padding: 6px 12px; font-size: 0.8rem; margin-top: 0; white-space: nowrap; }
         .btn-lock { background: #475569; cursor: not-allowed; }
@@ -39,12 +39,12 @@
 </head>
 <body>
 <header>
-    <h1>📖 AI Trading Master eBook (Live AI)</h1>
-    <p>8-Phase Complete Book • Live AI Master Q&A • Auto-Exam & Unlock</p>
+    <h1>📖 AI Trading Master eBook</h1>
+    <p>8-Phase Complete Book • Instant Master Q&A • Auto-Exam & Unlock</p>
 </header>
 <div class="tabs">
     <button class="tab-btn active" id="t-toc" onclick="nav('p-toc', this)">📚 সূচিপত্র (8 Phases)</button>
-    <button class="tab-btn" id="t-read" onclick="nav('p-read', this)">📖 বই ও AI মাস্টার</button>
+    <button class="tab-btn" id="t-read" onclick="nav('p-read', this)">📖 বই পড়ুন (Reader)</button>
     <button class="tab-btn" id="t-rep" onclick="nav('p-rep', this)">🏆 রিপোর্ট ও ব্যাকআপ</button>
 </div>
 <div class="container">
@@ -195,9 +195,27 @@ const eBook = [
         ]
     }
 ];
-let chapters = JSON.parse(localStorage.getItem('ai_master_ebook_v4')) || eBook;
-function saveBook() { localStorage.setItem('ai_master_ebook_v4', JSON.stringify(chapters)); }
+let chapters = JSON.parse(localStorage.getItem('ai_master_ebook_offline')) || eBook;
+function saveBook() { localStorage.setItem('ai_master_ebook_offline', JSON.stringify(chapters)); }
 
+const masterBrain = [
+    { k: ["stock", "share", "শেয়ার", "dividend", "market cap"], ans: "<strong>Stock (শেয়ার) ও Dividend:</strong> কোনো পাবলিক কোম্পানির মালিকানার ক্ষুদ্র অংশকে Stock বলে। কোম্পানির মোট বাজারমূল্যকে <em>Market Cap</em> (মোট শেয়ার × বর্তমান দাম) বলে এবং বছর শেষে লাভের যে অংশ শেয়ার মালিকদের দেওয়া হয় তাকে <em>Dividend</em> বলে।<br><strong>🛒 বাস্তব উদাহরণ:</strong> একটি বড় দোকানের ১০ ভাগের ১ ভাগ মালিকানা কিনলে বছর শেষে দোকানের লাভের ১০% আপনি পাবেন।" },
+    { k: ["index", "indices", "s&p", "nasdaq", "ইনডেক্স"], ans: "<strong>Indices (সূচক):</strong> দেশের সেরা কিছু কোম্পানির শেয়ারের গড় পারফরম্যান্স মাপার সূচক (যেমন: আমেরিকার সেরা ৫০০ কোম্পানি নিয়ে S&P 500)।<br><strong>🛒 বাস্তব উদাহরণ:</strong> পুরো কাঁচাবাজারের সেরা ১০টি দোকানের গড় ব্যবসা কেমন চলছে তা মাপার স্কোরবোর্ডই হলো Index।" },
+    { k: ["forex", "currency", "ফরেক্স", "eur/usd"], ans: "<strong>Forex Market:</strong> এক দেশের মুদ্রার বিপরীতে অন্য দেশের মুদ্রা জোড়ায় (Currency Pair, যেমন EUR/USD) কেনাবেচার বাজার। এটি বিশ্বের সবচেয়ে বড় মার্কেট এবং সপ্তাহে ৫ দিন ২৪ ঘণ্টা খোলা থাকে।<br><strong>📈 প্র্যাকটিক্যাল:</strong> ১ ডলার = ১২০ টাকায় কিনে ১২৫ টাকায় বিক্রি করলে প্রতি ডলারে ৫ টাকা লাভই হলো Forex Trading।" },
+    { k: ["crypto", "bitcoin", "ক্রিপ্টো"], ans: "<strong>Crypto Market:</strong> ব্লকচেইন প্রযুক্তিনির্ভর ডিজিটাল মুদ্রা (যেমন Bitcoin, Ethereum)। এটি সপ্তাহে ৭ দিন ২৪ ঘণ্টা খোলা থাকে এবং এর Volatility (দামের ওঠানামা) অনেক বেশি।" },
+    { k: ["commodity", "gold", "oil", "সোনা"], ans: "<strong>Commodity Market:</strong> প্রাকৃতিক কাঁচামাল যেমন সোনা (Gold - XAU/USD), রুপা (Silver) ও তেল (Crude Oil) কেনাবেচার বাজার। বিশ্ব অর্থনীতিতে অস্থিরতা বাড়লে সোনার চাহিদা ও দাম বাড়ে।" },
+    { k: ["liquidity", "লিকুইডিটি"], ans: "<strong>Liquidity (তারল্য):</strong> বাজারে ক্রেতা ও বিক্রেতা বেশি থাকার কারণে কত দ্রুত কোনো সম্পদ নগদ টাকায় কেনাবেচা করা যায়। Liquidity কম থাকলে আপনি চাইলেও সাথে সাথে ক্রেতা পাবেন না।" },
+    { k: ["volatility", "ভোলাটিলিটি"], ans: "<strong>Volatility (অস্থিরতা):</strong> কোনো সম্পদের দাম কত দ্রুত এবং কত বড় পরিসরে ওঠানামা করে তার মাত্রা। Gold এবং Bitcoin-এর Volatility অনেক বেশি।" },
+    { k: ["inflation", "interest", "gdp", "মুদ্রাস্ফীতি", "সুদ"], ans: "<strong>Inflation ও Interest Rate:</strong> জিনিসপত্রের দাম বেড়ে যাওয়াকে Inflation বলে। তা নিয়ন্ত্রণ করতে কেন্দ্রীয় ব্যাংক Interest Rate (সুদের হার) বাড়ায়, যার ফলে ওই দেশের মুদ্রার দাম শক্তিশালী হয়।" },
+    { k: ["pip", "pips", "lot", "পিপ", "লট"], ans: "<strong>Pips ও Lot Size:</strong> ফরেক্সে দামের ক্ষুদ্রতম পরিবর্তনকে Pip বলে। 1.00 Standard Lot-এ প্রতি পিপে $10, 0.10 Mini Lot-এ $1 এবং 0.01 Micro Lot-এ $0.10 লাভ বা লস হয়।" },
+    { k: ["leverage", "margin", "লিভারেজ"], ans: "<strong>Leverage (লিভারেজ):</strong> ব্রোকারের দেওয়া ধার (যেমন 1:100), যা দিয়ে অল্প পুঁজিতে বড় ট্রেড নেওয়া যায়। তবে অতিরিক্ত লিভারেজ ব্যবহার করলে সামান্য বিপরীত মুভমেন্টেই অ্যাকাউন্ট জিরো হতে পারে।" },
+    { k: ["support", "resistance", "trend", "সাপোর্ট"], ans: "<strong>Support & Resistance:</strong> Support হলো নিচের স্তর যেখান থেকে দাম বাউন্স করে উপরে ওঠে, আর Resistance হলো ওপরের স্তর যেখান থেকে দাম বাধা পেয়ে নিচে নামে।" },
+    { k: ["rsi", "indicator", "macd", "ইন্ডিকেটর"], ans: "<strong>RSI Indicator:</strong> এর মান ৭০-এর উপরে গেলে Overbought (কেনা বেশি হয়েছে, দাম কমতে পারে) এবং ৩০-এর নিচে গেলে Oversold (বিক্রি বেশি হয়েছে, দাম বাড়তে পারে) বোঝায়।" },
+    { k: ["nfp", "cpi", "fomc", "news", "নিউজ"], ans: "<strong>High-Impact News:</strong> NFP (কর্মসংস্থান রিপোর্ট), CPI (মুদ্রাস্ফীতি রিপোর্ট) এবং FOMC (সুদের হারের সভা)—এই নিউজগুলোর সময় মার্কেটে প্রচণ্ড গতি ও স্প্রেড দেখা যায়।" },
+    { k: ["risk", "stop loss", "reward", "drawdown", "রিস্ক"], ans: "<strong>Risk Management:</strong> প্রতি ট্রেডে মোট পুঁজির সর্বোচ্চ ১%–২% ঝুঁকি (Stop Loss) নেওয়া এবং কমপক্ষে 1:2 বা 1:3 Risk-to-Reward রাখা হলো টিকে থাকার মূল সূত্র।" },
+    { k: ["fomo", "revenge", "psychology", "fear", "greed", "ভয়", "লোভ"], ans: "<strong>Trading Psychology:</strong> সুযোগ হাতছাড়া হওয়ার ভয়ে ভুল এন্ট্রি নেওয়া হলো FOMO, আর লস তুলতে গিয়ে রাগের মাথায় বড় ট্রেড নেওয়া হলো Revenge Trading। এই দুটি থেকেই দূরে থাকতে হবে।" },
+    { k: ["prop", "ftmo", "funded", "backtest", "demo", "প্রপ"], ans: "<strong>Backtesting ও Prop Firm:</strong> পুরোনো চার্টে ১০০+ ট্রেড টেস্ট করাকে Backtesting বলে। ডেমোতে দক্ষ হওয়ার পর FTMO বা FundedNext-এর চ্যালেঞ্জ পাস করে বড় ফান্ডেড অ্যাকাউন্ট পাওয়া যায়।" }
+];
 function nav(id, btn) {
     document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -221,8 +239,7 @@ function renderTOC() {
 }
 
 function openChap(id) {
-    const c = chapters.find(x => x.id === id) || chapters;
-    const savedApi = localStorage.getItem('gemini_api_key') || '';
+    const c = chapters.find(x => x.id === id) || chapters.at(0);
     nav('p-read', document.getElementById('t-read'));
     let qHtml = c.quiz.map((q, i) => `<div class="q-box"><p><strong>${q.q}</strong></p>${q.opt.map((o, oi) => `<label class="opt"><input type="radio" name="q${i}" value="${oi}"> ${o}</label>`).join('')}</div>`).join('');
     document.getElementById('reader-box').innerHTML = `
@@ -235,16 +252,10 @@ function openChap(id) {
             <div class="step"><h3>৪. মার্কেট প্র্যাকটিক্যাল (Trading Practical)</h3>${c.prac}</div>
             <div class="step"><h3>৫. ভিডিও ক্লাস গাইড (৪–৫ মিনিট)</h3>${c.vid}</div>
             <div class="step" style="border-left-color:var(--ai);">
-                <h3>৬. Live AI Master Question Box (সরাসরি AI উত্তর)</h3>
-                <p style="font-size:0.82rem; color:var(--muted);">যেকোনো প্রশ্ন করুন—AI Master সহজ বাংলায় বিস্তারিত ব্যাখ্যা ও উদাহরণসহ উত্তর দেবে:</p>
-                <div id="api-setup-wrap" style="display:${savedApi ? 'none' : 'block'}; margin-top:6px;">
-                    <input type="password" id="api-key-box" placeholder="এখানে আপনার নতুন ফ্রি Gemini API Key পেস্ট করুন (একবারই দিতে হবে)" value="${savedApi}">
-                </div>
-                <div id="api-saved-badge" style="display:${savedApi ? 'block' : 'none'}; font-size:0.78rem; color:var(--accent); margin-top:4px;">
-                    ✅ API Key মেমোরিতে সংরক্ষিত আছে <span style="color:var(--warn); cursor:pointer; text-decoration:underline; margin-left:8px;" onclick="resetApiKey()">[API Key পরিবর্তন]</span>
-                </div>
-                <textarea id="ai-q-box" rows="2" placeholder="আপনার প্রশ্ন লিখুন (যেমন: Liquidity না থাকলে মার্কেটে কী সমস্যা হয়?)..."></textarea>
-                <button class="btn" style="background:var(--ai);" onclick="askAI()">🤖 AI Master-কে জিজ্ঞাসা করুন</button>
+                <h3>৬. Smart Master Q&A Box (অফলাইন ও লাইভ উত্তর)</h3>
+                <p style="font-size:0.82rem; color:var(--muted);">যেকোনো ট্রেডিং শব্দ বা প্রশ্ন লিখুন (যেমন: Liquidity, Pip, Leverage, Support, FOMO, Prop Firm)—সাথে সাথে ব্যাখ্যা ও উদাহরণ পাবেন:</p>
+                <textarea id="ai-q-box" rows="2" placeholder="আপনার প্রশ্ন লিখুন..."></textarea>
+                <button class="btn" style="background:var(--ai);" onclick="smartOfflineAI()">💡 মাস্টারের ব্যাখ্যা দেখুন</button>
                 <div id="ai-res-box" style="margin-top:10px; font-size:0.88rem;"></div>
             </div>
             <div class="step" style="border-left-color:var(--danger);"><h3>৭. অধ্যায় পরীক্ষা (Lesson Test — পাস নম্বর: ৮০%)</h3>${qHtml}<button class="btn" onclick="grade(${c.id})">📝 পরীক্ষা জমা দিন ও নম্বর দেখুন</button><div id="msg-box"></div></div>
@@ -254,58 +265,34 @@ function openChap(id) {
         </div>`;
     window.scrollTo(0, 0);
 }
-function resetApiKey() {
-    document.getElementById('api-setup-wrap').style.display = 'block';
-    document.getElementById('api-saved-badge').style.display = 'none';
-}
 
-async function askAI() {
-    const inputEl = document.getElementById('api-key-box');
-    const typedKey = inputEl ? inputEl.value.trim() : '';
-    const savedKey = localStorage.getItem('gemini_api_key') || '';
-    const key = typedKey || savedKey;
-
+function smartOfflineAI() {
     const q = document.getElementById('ai-q-box').value.trim();
     const out = document.getElementById('ai-res-box');
-
-    if (!key) return alert("⚠️ আগে ওপরে আপনার Gemini API Key পেস্ট করুন!");
     if (!q) return alert("⚠️ আগে আপনার প্রশ্নটি লিখুন!");
+    const lowQ = q.toLowerCase();
+    const match = masterBrain.find(item => item.k.some(word => lowQ.includes(word)));
 
-    localStorage.setItem('gemini_api_key', key);
-    if (document.getElementById('api-setup-wrap')) document.getElementById('api-setup-wrap').style.display = 'none';
-    if (document.getElementById('api-saved-badge')) document.getElementById('api-saved-badge').style.display = 'block';
-
-    out.innerHTML = `<div style="color:var(--warn); padding:8px;">⏳ AI Master আপনার প্রশ্নটি বিশ্লেষণ করছেন...</div>`;
-    const prompt = "You are a strict, dedicated AI Trading Master teaching a Bengali student from zero to pro-advanced. Answer in simple Bengali (with English terms explained), give a real-life shop/market example, and a practical trading example.\n\nQuestion: " + q;
-    
-    const d = String.fromCharCode(104,116,116,112,115,58,47,47,103,101,110,101,114,97,116,105,118,101,108,97,110,103,117,97,103,101,46,103,111,111,103,108,101,97,112,105,115,46,99,111,109);
-    const models = ["gemini-3.8-flash", "gemini-3.8-flash-lite", "gemini-3.0-flash", "gemini-4-hydrogen"];
-    let lastError = "";
-
-    for (let m of models) {
-        const url = d + "/v1beta/models/" + m + ":generateContent?key=" + encodeURIComponent(key);
-        try {
-            const res = await fetch(url, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
-            });
-            const data = await res.json();
-            if (data.candidates && data.candidates.at(0) && data.candidates.at(0).content) {
-                const rawText = data.candidates.at(0).content.parts.at(0).text;
-                const ans = rawText.replace(/\n/g, "<br>");
-                out.innerHTML = `<div class="pass" style="color:var(--text); background:#0b1120;"><strong>🎓 AI Master-এর ব্যাখ্যা:</strong><br><br>${ans}</div>`;
-                return;
-            } else if (data.error) {
-                lastError = data.error.message;
-            }
-        } catch (e) {
-            lastError = e.message;
-        }
+    if (match) {
+        out.innerHTML = `<div class="pass" style="color:var(--text); background:#0b1120; line-height:1.7;"><strong>🎓 AI Master-এর ব্যাখ্যা:</strong><br><br>${match.ans}</div>`;
+    } else {
+        out.innerHTML = `<div style="background:rgba(59,130,246,0.15); border:1px solid var(--info); padding:12px; border-radius:6px; color:#bfdbfe;">
+            <strong>🎓 AI Master-এর নোট:</strong> এই প্রশ্নটি আরও গভীর বিশ্লেষণের দাবি রাখে! নিচের বাটনে চাপ দিয়ে প্রশ্নটি কপি করুন এবং আমাদের মূল চ্যাটে পেস্ট করুন—আমি বিস্তারিত উদাহরণসহ বুঝিয়ে দেব:<br>
+            <button class="btn btn-sm" style="background:var(--info); margin-top:8px;" onclick="navigator.clipboard.writeText('Master, আমার প্রশ্ন: ' + document.getElementById('ai-q-box').value); alert('✅ প্রশ্ন কপি হয়েছে! এখন চ্যাটে গিয়ে Paste করুন।')">📋 প্রশ্ন কপি করুন (Copy for Master)</button>
+        </div>`;
     }
-    out.innerHTML = `<div class="fail">⚠️ সার্ভার বার্তা: ${lastError || 'দয়া করে কয়েক সেকেন্ড পর আবার চেষ্টা করুন।'}</div>`;
 }
 
+function grade(id) {
+    const c = chapters.find(x => x.id === id);
+    let right = 0;
+    c.quiz.forEach((q, i) => { const s = document.querySelector(`input[name="q${i}"]:checked`); if (s && parseInt(s.value) === q.a) right++; });
+    const sc = Math.round((right / c.quiz.length) * 100);
+    c.score = sc; saveBook();
+    document.getElementById('msg-box').innerHTML = sc >= 80
+        ? `<div class="pass">🎉 পাস করেছেন! সঠিক উত্তর: ${right}/${c.quiz.length} | নম্বর: ${sc}%</div>`
+        : `<div class="fail">❌ ফেল করেছেন! নম্বর: ${sc}% (পাস করতে কমপক্ষে ৮০% লাগবে)। আবার পড়ে পরীক্ষা দিন!</div>`;
+}
 
 function unlockChap(id) {
     const c = chapters.find(x => x.id === id);
@@ -314,54 +301,33 @@ function unlockChap(id) {
     if (c.score < 80) return alert("⚠️ আগে ধাপ ৭-এর পরীক্ষায় কমপক্ষে ৮০% নম্বর পেয়ে পাস করুন!");
     if (tb.length < 40) return alert("⚠️ ধাপ ৮-এ Banglish-এ আপনার Teach Back লিখুন (কমপক্ষে ৪০ অক্ষর)!");
     if (hw.length < 15) return alert("⚠️ ধাপ ১০-এর Homework সম্পন্ন করুন!");
-
-    c.tb = tb;
-    c.hw = hw;
-    c.done = true;
+    c.tb = tb; c.hw = hw; c.done = true;
     const nxt = chapters.find(x => x.id === id + 1);
-    if (nxt) {
-        nxt.unlocked = true;
-        saveBook();
-        alert(`🏆 অভিনন্দন! "${nxt.title}" আনলক হয়েছে!`);
-        openChap(nxt.id);
-    } else {
-        saveBook();
-        alert("🎓 অসাধারণ! আপনি সম্পূর্ণ AI Trading Master eBook-এর সব ৮টি Phase সফলভাবে সম্পন্ন করেছেন!");
-        nav('p-rep', document.getElementById('t-rep'));
-    }
+    if (nxt) { nxt.unlocked = true; saveBook(); alert(`🏆 অভিনন্দন! "${nxt.title}" আনলক হয়েছে!`); openChap(nxt.id); }
+    else { saveBook(); alert("🎓 অসাধারণ! আপনি সম্পূর্ণ AI Trading Master eBook-এর সব ৮টি Phase সফলভাবে সম্পন্ন করেছেন!"); nav('p-rep', document.getElementById('t-rep')); }
 }
 
 function renderRep() {
     const done = chapters.filter(x => x.done);
     const avg = done.length ? Math.round(done.reduce((a, b) => a + b.score, 0) / done.length) : 0;
-    document.getElementById('rep-box').innerHTML = `
-        <p>📖 <strong>সম্পন্ন অধ্যায়:</strong> ${done.length} / ${chapters.length} টি</p>
-        <p>🎯 <strong>গড় পরীক্ষার নম্বর:</strong> ${avg}%</p>
-        <p>🏅 <strong>স্টুডেন্ট র‍্যাঙ্ক:</strong> ${done.length === 8 ? '🎓 Graduated Pro-Advanced Trader' : (done.length >= 4 ? '📈 Intermediate Analyst' : '🌱 Beginner Learner')}</p>
-    `;
+    document.getElementById('rep-box').innerHTML = `<p>📖 <strong>সম্পন্ন অধ্যায়:</strong> ${done.length} / ${chapters.length} টি</p><p>🎯 <strong>গড় পরীক্ষার নম্বর:</strong> ${avg}%</p><p>🏅 <strong>স্টুডেন্ট র‍্যাঙ্ক:</strong> ${done.length === 8 ? '🎓 Graduated Pro-Advanced Trader' : (done.length >= 4 ? '📈 Intermediate Analyst' : '🌱 Beginner Learner')}</p>`;
 }
 
 function dlBackup() {
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([JSON.stringify(chapters)], { type: 'application/json' }));
-    a.download = 'trading-master-ebook-backup.json';
-    a.click();
+    a.download = 'trading-master-ebook-backup.json'; a.click();
 }
 
 function ulBackup(e) {
     const r = new FileReader();
-    r.onload = ev => {
-        chapters = JSON.parse(ev.target.result);
-        saveBook();
-        renderTOC();
-        alert("✅ ব্যাকআপ রিস্টোর সফল হয়েছে!");
-    };
-    r.readAsText(e.target.files);
+    r.onload = ev => { chapters = JSON.parse(ev.target.result); saveBook(); renderTOC(); alert("✅ ব্যাকআপ রিস্টোর সফল হয়েছে!"); };
+    r.readAsText(e.target.files.at(0));
 }
 
 window.onload = () => {
     renderTOC();
-    const cur = chapters.find(x => x.unlocked && !x.done) || chapters;
+    const cur = chapters.find(x => x.unlocked && !x.done) || chapters.at(0);
     openChap(cur.id);
 };
 </script>
