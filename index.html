@@ -5,12 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AI Trading Master eBook</title>
     <style>
-        :root { --bg: #0b1120; --card: #162032; --box: #1e293b; --accent: #10b981; --warn: #f59e0b; --danger: #ef4444; --info: #3b82f6; --text: #f8fafc; --muted: #94a3b8; --border: #334155; }
+        :root { --bg: #0b1120; --card: #162032; --box: #1e293b; --accent: #10b981; --warn: #f59e0b; --danger: #ef4444; --info: #3b82f6; --ai: #9333ea; --text: #f8fafc; --muted: #94a3b8; --border: #334155; }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; }
         body { background: var(--bg); color: var(--text); line-height: 1.7; padding-bottom: 60px; }
-        header { background: linear-gradient(135deg, #064e3b, #0b1120); padding: 16px; text-align: center; border-bottom: 2px solid var(--accent); }
+        header { background: linear-gradient(135deg, #064e3b, #0b1120); padding: 15px; text-align: center; border-bottom: 2px solid var(--accent); }
         header h1 { font-size: 1.35rem; color: var(--accent); }
-        header p { font-size: 0.8rem; color: #d1fae5; }
+        header p { font-size: 0.78rem; color: #d1fae5; }
         .tabs { display: flex; background: var(--card); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 99; }
         .tab-btn { flex: 1; padding: 12px 4px; background: none; border: none; color: var(--muted); font-weight: bold; font-size: 0.82rem; cursor: pointer; border-bottom: 3px solid transparent; }
         .tab-btn.active { color: var(--accent); border-bottom: 3px solid var(--accent); background: rgba(16,185,129,0.1); }
@@ -29,7 +29,7 @@
         th { background: var(--bg); color: var(--accent); }
         .q-box { background: var(--bg); padding: 12px; border-radius: 6px; margin-bottom: 10px; border: 1px solid var(--border); }
         .opt { display: block; margin: 6px 0; cursor: pointer; font-size: 0.88rem; }
-        textarea { width: 100%; padding: 10px; background: var(--bg); border: 1px solid var(--border); border-radius: 6px; color: var(--text); margin-top: 6px; font-size: 0.88rem; }
+        textarea, input[type="password"] { width: 100%; padding: 10px; background: var(--bg); border: 1px solid var(--border); border-radius: 6px; color: var(--text); margin-top: 6px; font-size: 0.88rem; }
         .btn { background: var(--accent); color: #fff; border: none; padding: 10px 15px; border-radius: 6px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 8px; font-size: 0.9rem; }
         .btn-sm { width: auto; padding: 6px 12px; font-size: 0.8rem; margin-top: 0; white-space: nowrap; }
         .btn-lock { background: #475569; cursor: not-allowed; }
@@ -39,12 +39,12 @@
 </head>
 <body>
 <header>
-    <h1>📖 AI Trading Master eBook (Phase 1 – 8)</h1>
-    <p>Complete Study Book • Examples • Hardcore Exams • Auto-Unlock</p>
+    <h1>📖 AI Trading Master eBook (Live AI)</h1>
+    <p>8-Phase Complete Book • Live AI Master Q&A • Auto-Exam & Unlock</p>
 </header>
 <div class="tabs">
     <button class="tab-btn active" id="t-toc" onclick="nav('p-toc', this)">📚 সূচিপত্র (8 Phases)</button>
-    <button class="tab-btn" id="t-read" onclick="nav('p-read', this)">📖 বই পড়ুন (Reader)</button>
+    <button class="tab-btn" id="t-read" onclick="nav('p-read', this)">📖 বই ও AI মাস্টার</button>
     <button class="tab-btn" id="t-rep" onclick="nav('p-rep', this)">🏆 রিপোর্ট ও ব্যাকআপ</button>
 </div>
 <div class="container">
@@ -61,7 +61,7 @@ const eBook = [
         id: 1, phase: "Phase 1: Financial Market Foundation (১ মাস)", title: "অধ্যায় ১: মার্কেটের ধরন ও মার্কেট পার্টিসিপেন্টস", unlocked: true, done: false, score: 0, tb: "", hw: "",
         rev: "এটি বইয়ের প্রথম অধ্যায়। আজ আমরা একদম শূন্য (Zero) থেকে শুরু করছি।",
         theory: `<p><strong>Financial Market-এর ৫টি ধরন:</strong><br>• <strong>Stock Market:</strong> কোম্পানির শেয়ার কেনাবেচা (যেমন: Apple, Tesla)।<br>• <strong>Forex Market:</strong> এক দেশের মুদ্রার বিপরীতে অন্য দেশের মুদ্রা (EUR/USD) কেনাবেচা। এটি বিশ্বের সবচেয়ে বড় মার্কেট।<br>• <strong>Crypto Market:</strong> ডিজিটাল মুদ্রা (Bitcoin, Ethereum), যা ২৪/৭ খোলা থাকে।<br>• <strong>Commodity Market:</strong> প্রাকৃতিক সম্পদ যেমন—সোনা (Gold), রুপা (Silver), তেল (Crude Oil)।<br>• <strong>Indices:</strong> দেশের সেরা কোম্পানিগুলোর গড় পারফরম্যান্স সূচক (যেমন: S&P 500)।</p>
-        <p style="margin-top:8px;"><strong>Market Participants (বাজারে কারা ট্রেড করে?):</strong><br>১. <strong>Central Banks & Institutional Banks:</strong> দেশের কেন্দ্রীয় ব্যাংক ও বড় ব্যাংক যারা সবচেয়ে বেশি টাকা খাটায়।<br>২. <strong>Hedge Funds:</strong> বড় বিনিয়োগকারী প্রতিষ্ঠান।<br>৩. <strong>Market Makers:</strong> যারা বাজারে সবসময় ক্রেতা ও বিক্রেতার জোগান (Liquidity) ধরে রাখে।<br>৪. <strong>Retail Traders:</strong> আমাদের মতো সাধারণ ব্যক্তিগত ট্রেডার।</p>
+        <p style="margin-top:8px;"><strong>Market Participants (বাজারে কারা ট্রেড করে?):</strong><br>১. <strong>Central & Institutional Banks:</strong> দেশের কেন্দ্রীয় ব্যাংক ও বড় ব্যাংক যারা সবচেয়ে বেশি টাকা খাটায়।<br>২. <strong>Hedge Funds:</strong> বড় বিনিয়োগকারী প্রতিষ্ঠান।<br>৩. <strong>Market Makers:</strong> যারা বাজারে সবসময় ক্রেতা ও বিক্রেতার জোগান (Liquidity) ধরে রাখে।<br>৪. <strong>Retail Traders:</strong> আমাদের মতো সাধারণ ব্যক্তিগত ট্রেডার।</p>
         <table><tr><th>শব্দ</th><th>বাংলা অর্থ</th></tr><tr><td>Liquidity</td><td>তারল্য (দ্রুত কেনাবেচা করার ক্ষমতা)</td></tr><tr><td>Volatility</td><td>দামের দ্রুত ওঠানামার মাত্রা</td></tr></table>`,
         real: `<p><strong>বাজারের উদাহরণ:</strong> কাঁচাবাজারে বড় আড়তদাররা হলো <strong>Institutional Banks/Market Makers</strong>, যারা পণ্যের দাম ঠিক করে। আর আমরা যারা ১–২ কেজি সবজি কিনি, তারা হলাম <strong>Retail Traders</strong>।</p>`,
         prac: `<p><strong>মার্কেট প্র্যাকটিক্যাল:</strong> বড় ব্যাংকগুলো (Smart Money) যখন EUR/USD কিনতে শুরু করে, তখন চার্টে বড় সবুজ ক্যান্ডেল তৈরি হয়। Retail ট্রেডারদের কাজ হলো বড় ব্যাংকগুলোর গতিবিধি বুঝে তাদের সাথে ট্রেড নেওয়া।</p>`,
@@ -98,7 +98,7 @@ const eBook = [
         theory: `<p><strong>৪টি ট্রেডিং স্টাইল:</strong><br>১. <strong>Scalping:</strong> কয়েক সেকেন্ড থেকে কয়েক মিনিটের ট্রেড।<br>২. <strong>Day Trading:</strong> একই দিনের ভেতরে ট্রেড ওপেন ও ক্লোজ করা।<br>৩. <strong>Swing Trading:</strong> কয়েক দিন থেকে কয়েক সপ্তাহ ট্রেড ধরে রাখা।<br>৪. <strong>Position Trading:</strong> কয়েক মাস থেকে বছর ধরে রাখা।</p>
         <p style="margin-top:8px;"><strong>বেসিক টার্মস ও অর্ডার:</strong><br>• <strong>Pips:</strong> ফরেক্সে দামের ক্ষুদ্রতম পরিবর্তন (দশমিকের পর ৪র্থ ঘর, যেমন 1.1000 থেকে 1.1001 = 1 Pip)।<br>• <strong>Lot Size:</strong> ট্রেডের পরিমাণ (1 Standard Lot = 100,000 ইউনিট, 0.10 Mini Lot, 0.01 Micro Lot)।<br>• <strong>Leverage & Margin:</strong> ব্রোকারের দেওয়া ধার (যেমন 1:100 Leverage), যা দিয়ে কম পুঁজিতে বড় ট্রেড নেওয়া যায়।<br>• <strong>অর্ডারের ধরন:</strong> <em>Market Order</em> (বর্তমান দামে সাথে সাথে কেনাবেচা), <em>Buy/Sell Limit</em> (নির্দিষ্ট ভালো দামে পেন্ডিং অর্ডার), <em>Buy/Sell Stop</em> (ব্রেকআউট লেভেলে পেন্ডিং অর্ডার)।<br>• <strong>মার্কেট সেশন:</strong> Sydney, Tokyo (Asian), London এবং New York সেশন। London ও New York ওভারল্যাপ সময়ে সবচেয়ে বেশি মুভমেন্ট হয়।</p>`,
         real: `<p><strong>হিসাবের উদাহরণ:</strong> আপনি ০.০১ Micro Lot-এ EUR/USD কিনলেন (প্রতি পিপে \$0.10 লাভ/লস)। মার্কেট ৫০ পিপ আপনার পক্ষে গেলে আপনার লাভ হবে: 50 × \$0.10 = <strong>\$5.00</strong>।</p>`,
-        prac: `<p><strong>মার্কেট প্র্যাকটিক্যাল:</strong> বাংলাদেশ সময় সন্ধ্যা ৬টা থেকে রাত ১০টা পর্যন্ত London এবং New York সেশন একসাথে খোলা থাকে—এই সময়ে Gold ও EUR/USD-এ সবচেয়ে ভালো মুভমেন্ট পাওয়া যায়।</p>`,
+        prac: `<p><strong>মার্কেট প্র্যাকটিক্যাল:</strong> London এবং New York সেশন যখন একসাথে খোলা থাকে, তখন Gold ও EUR/USD-এ সবচেয়ে ভালো মুভমেন্ট পাওয়া যায়।</p>`,
         vid: `<p>YouTube সার্চ: <strong>"Pips, Lot Size, Leverage and Order Types Explained"</strong> (00:00 - 05:00)।</p>`,
         mind: `<p><strong>⚠️ Trap Alert:</strong> অতিরিক্ত Leverage (যেমন 1:1000) ব্যবহার করে বড় Lot Size-এ ট্রেড নেওয়া অ্যাকাউন্ট জিরো হওয়ার প্রধান কারণ।</p>`,
         hwPrompt: "Homework: Scalping ও Swing Trading-এর পার্থক্য এবং Market Order ও Limit Order-এর কাজ লিখুন।",
@@ -113,29 +113,29 @@ const eBook = [
         id: 4, phase: "Phase 3: Technical Analysis (২ মাস)", title: "অধ্যায় ৪: ক্যান্ডেলস্টিক, মার্কেট স্ট্রাকচার, Price Action, SMC ও ইন্ডিকেটর", unlocked: false, done: false, score: 0, tb: "", hw: "",
         rev: "Phase 2-এ আমরা ট্রেডিং স্টাইল, Pips, Lot Size, Leverage, অর্ডারের ধরন এবং মার্কেট সেশন সম্পর্কে শিখেছি।",
         theory: `<p><strong>১. জাপানিজ ক্যান্ডেলস্টিক ও চার্ট প্যাটার্ন:</strong><br>• <strong>Candlestick:</strong> প্রতিটি ক্যান্ডেল নির্দিষ্ট সময়ের Open, High, Low এবং Close (OHLC) দাম দেখায়। যেমন: <em>Doji</em> (সিদ্ধান্তহীনতা), <em>Hammer</em> (বুলিশ রিভার্সাল), <em>Engulfing</em> (শক্তিশালী ট্রেন্ড পরিবর্তন)।<br>• <strong>Chart Patterns:</strong> <em>Double Top/Bottom</em>, <em>Head & Shoulders</em>, এবং <em>Triangles</em>।</p>
-        <p style="margin-top:8px;"><strong>২. মার্কেট স্ট্রাকচার ও Price Action:</strong><br>• <strong>Uptrend:</strong> দাম উপরে উঠতে থাকে (Higher High ও Higher Low তৈরি করে)।<br>• <strong>Downtrend:</strong> দাম নিচে নামতে থাকে (Lower High ও Lower Low তৈরি করে)।<br>• <strong>Support & Resistance:</strong> Support হলো নিচের মেঝে যেখান থেকে দাম বাউন্স করে উপরে ওঠে, আর Resistance হলো ওপরের ছাদ যেখান থেকে দাম বাধা পেয়ে নিচে নামে।<br>• <strong>SMC (Smart Money Concepts):</strong> <em>Order Block</em> (যেখান থেকে বড় ব্যাংক অর্ডার নিয়েছে) এবং <em>Liquidity</em> (রিটেল ট্রেডারদের স্টপ-লস জোন)।</p>
-        <p style="margin-top:8px;"><strong>৩. জনপ্রিয় ইন্ডিকেটর:</strong><br>• <strong>RSI (Relative Strength Index):</strong> ৭০-এর উপরে গেলে Overbought (অতিরিক্ত কেনা) এবং ৩০-এর নিচে গেলে Oversold (অতিরিক্ত বিক্রি) বোঝায়।<br>• <strong>EMA/SMA (Moving Average):</strong> গড় দাম ও ট্রেন্ডের দিক নির্ণয় করে। এছাড়া <strong>MACD</strong> ও <strong>Fibonacci Retracement</strong> পুলব্যাক মাপতে ব্যবহৃত হয়।</p>`,
+        <p style="margin-top:8px;"><strong>২. মার্কেট স্ট্রাকচার ও Price Action:</strong><br>• <strong>Uptrend:</strong> দাম উপরে উঠতে থাকে (Higher High ও Higher Low)।<br>• <strong>Downtrend:</strong> দাম নিচে নামতে থাকে (Lower High ও Lower Low)।<br>• <strong>Support & Resistance:</strong> Support হলো নিচের মেঝে যেখান থেকে দাম বাউন্স করে উপরে ওঠে, আর Resistance হলো ওপরের ছাদ যেখান থেকে দাম বাধা পেয়ে নিচে নামে।<br>• <strong>SMC (Smart Money Concepts):</strong> <em>Order Block</em> এবং <em>Liquidity</em> জোন।</p>
+        <p style="margin-top:8px;"><strong>৩. জনপ্রিয় ইন্ডিকেটর:</strong> <strong>RSI</strong> (৭০+ Overbought, ৩০- Oversold), <strong>EMA/SMA</strong>, <strong>MACD</strong>, এবং <strong>Fibonacci Retracement</strong>।</p>`,
         real: `<p><strong>বাস্তব উদাহরণ:</strong> একটি বল মেঝেতে (Support) আঘাত করলে যেমন লাফিয়ে ছাদে (Resistance) গিয়ে ধাক্কা খেয়ে নিচে নামে, চার্টে দামও ঠিক সেভাবেই Support ও Resistance-এর ভেতর ওঠানামা করে।</p>`,
-        prac: `<p><strong>মার্কেট প্র্যাকটিক্যাল:</strong> TradingView-তে ১ ঘণ্টার (1H) চার্ট খুলে দেখুন—দাম যখন আগের Resistance ভেঙে উপরে যায় (Breakout) এবং আবার সেই লেভেল ছুঁয়ে উপরে উঠতে শুরু করে (Retest), সেটিই সবচেয়ে নিরাপদ Buy এন্ট্রি।</p>`,
+        prac: `<p><strong>মার্কেট প্র্যাকটিক্যাল:</strong> TradingView-তে ১ ঘণ্টার (1H) চার্ট খুলে দেখুন—দাম যখন আগের Resistance ভেঙে উপরে যায় (Breakout) এবং আবার সেই লেভেল ছুঁয়ে উপরে উঠতে শুরু করে (Retest), সেটিই নিরাপদ Buy এন্ট্রি।</p>`,
         vid: `<p>YouTube সার্চ: <strong>"Price Action, Support Resistance, Candlestick & RSI Full Course"</strong> (00:00 - 05:00)।</p>`,
-        mind: `<p><strong>⚠️ Trap Alert:</strong> চার্টে একসাথে ১০টি ইন্ডিকেটর লাগিয়ে চার্ট ভরে ফেলবেন না। পরিষ্কার Price Action এবং সাপোর্ট-রেজিস্ট্যান্সই সবচেয়ে কার্যকর।</p>`,
+        mind: `<p><strong>⚠️ Trap Alert:</strong> চার্টে একসাথে ১০টি ইন্ডিকেটর লাগিয়ে চার্ট ভরে ফেলবেন না। পরিষ্কার Price Action সবচেয়ে কার্যকর।</p>`,
         hwPrompt: "Homework: Uptrend ও Downtrend চেনার উপায় এবং Support ও Resistance-এর কাজ নিজের ভাষায় লিখুন।",
         quiz: [
             { q: "১. চার্টের যে নিচের লেভেল থেকে দাম বারবার বাধা পেয়ে উপরে উঠে যায় তাকে কী বলে?", opt: ["Resistance", "Support", "Liquidity", "Drawdown"], a: 1 },
             { q: "২. Uptrend মার্কেটে চার্ট নিচের কোন গঠনটি তৈরি করে?", opt: ["Lower High ও Lower Low", "Higher High ও Higher Low", "সমান্তরাল রেখা", "কোনোটিই নয়"], a: 1 },
             { q: "৩. RSI ইন্ডিকেটরের মান ৭০-এর উপরে চলে গেলে মার্কেটের কোন অবস্থা বোঝায়?", opt: ["Oversold (বিক্রি বেশি)", "Overbought (কেনা বেশি)", "মার্কেট বন্ধ", "শূন্য ভলিউম"], a: 1 },
-            { q: "৪. প্রতিটি জাপানিজ ক্যান্ডেলস্টিক কয়টি মূল তথ্য (Price Point) প্রকাশ করে?", opt: ["২টি", "৩টি", "৪টি (Open, High, Low, Close)", "৫টি"], a: 2 }
+            { q: "৪. প্রতিটি জাপানিজ ক্যান্ডেলস্টিক কয়টি মূল তথ্য প্রকাশ করে?", opt: ["২টি", "৩টি", "৪টি (Open, High, Low, Close)", "৫টি"], a: 2 }
         ]
     },
     {
         id: 5, phase: "Phase 4: Fundamental Analysis (১ মাস)", title: "অধ্যায় ৫: ইকোনমিক ক্যালেন্ডার, হাই-ইমপ্যাক্ট নিউজ ও কোম্পানি ফান্ডামেন্টাল", unlocked: false, done: false, score: 0, tb: "", hw: "",
-        rev: "Phase 3-এ আমরা ক্যান্ডেলস্টিক, মার্কেট স্ট্রাকচার, সাপোর্ট-রেজিস্ট্যান্স, SMC এবং RSI/Moving Average ইন্ডিকেটর শিখেছি।",
-        theory: `<p><strong>১. ইকোনমিক ক্যালেন্ডার ও হাই-ইমপ্যাক্ট নিউজ:</strong><br><strong>Forex Factory</strong> বা <strong>Investing.com</strong> ওয়েবসাইটে প্রতিদিন অর্থনৈতিক সংবাদের সময়সূচী থাকে। লাল ফোল্ডার (Red Folder) নিউজগুলো মার্কেটে ঝড় তোলে:<br>• <strong>NFP (Non-Farm Payrolls):</strong> প্রতি মাসের প্রথম শুক্রবার আমেরিকার কর্মসংস্থান রিপোর্ট।<br>• <strong>CPI (Consumer Price Index):</strong> মুদ্রাস্ফীতি বা Inflation মাপার প্রধান রিপোর্ট।<br>• <strong>FOMC:</strong> আমেরিকার ফেডারেল রিজার্ভের সুদের হার নির্ধারণী সভা।</p>
-        <p style="margin-top:8px;"><strong>২. কোম্পানি ফান্ডামেন্টাল (Stock-এর ক্ষেত্রে) ও COT Report:</strong><br>• <strong>Earnings Report:</strong> কোম্পানির ত্রৈমাসিক লাভ-ক্ষতির হিসাব।<br>• <strong>P/E Ratio (Price-to-Earnings):</strong> শেয়ারটি সস্তা নাকি অতিরিক্ত দামি তা বোঝার অনুপাত।<br>• <strong>COT Report (Commitment of Traders):</strong> প্রতি সপ্তাহে বড় প্রতিষ্ঠানগুলো কোন দিকে বেশি কিনছে বা বেচছে তার সরকারি রিপোর্ট।</p>`,
-        real: `<p><strong>বাস্তব উদাহরণ:</strong> কোনো কোম্পানির বাৎসরিক আয় (Earnings) যদি প্রত্যাশার চেয়ে অনেক বেশি হয়, তবে সবাই ওই কোম্পানির শেয়ার কিনতে ঝাঁপিয়ে পড়বে এবং শেয়ারের দাম রাতারাতি বেড়ে যাবে।</p>`,
+        rev: "Phase 3-এ আমরা ক্যান্ডেলস্টিক, মার্কেট স্ট্রাকচার, সাপোর্ট-রেজিস্ট্যান্স, SMC এবং RSI ইন্ডিকেটর শিখেছি।",
+        theory: `<p><strong>১. ইকোনমিক ক্যালেন্ডার ও হাই-ইমপ্যাক্ট নিউজ:</strong><br><strong>Forex Factory</strong> বা <strong>Investing.com</strong>-এ লাল ফোল্ডার নিউজগুলো মার্কেটে ঝড় তোলে:<br>• <strong>NFP (Non-Farm Payrolls):</strong> প্রতি মাসের প্রথম শুক্রবার আমেরিকার কর্মসংস্থান রিপোর্ট।<br>• <strong>CPI (Consumer Price Index):</strong> মুদ্রাস্ফীতি মাপার প্রধান রিপোর্ট।<br>• <strong>FOMC:</strong> আমেরিকার ফেডারেল রিজার্ভের সুদের হার নির্ধারণী সভা।</p>
+        <p style="margin-top:8px;"><strong>২. কোম্পানি ফান্ডামেন্টাল ও COT Report:</strong><br>• <strong>Earnings Report:</strong> কোম্পানির ত্রৈমাসিক লাভ-ক্ষতির হিসাব।<br>• <strong>P/E Ratio:</strong> শেয়ারটি সস্তা নাকি অতিরিক্ত দামি তা বোঝার অনুপাত।<br>• <strong>COT Report:</strong> প্রতি সপ্তাহে বড় প্রতিষ্ঠানগুলো কোন দিকে বেশি কিনছে বা বেচছে তার সরকারি রিপোর্ট।</p>`,
+        real: `<p><strong>বাস্তব উদাহরণ:</strong> কোনো কোম্পানির বাৎসরিক আয় (Earnings) যদি প্রত্যাশার চেয়ে অনেক বেশি হয়, তবে সবাই ওই কোম্পানির শেয়ার কিনতে ঝাঁপিয়ে পড়বে এবং শেয়ারের দাম বেড়ে যাবে।</p>`,
         prac: `<p><strong>মার্কেট প্র্যাকটিক্যাল:</strong> NFP বা CPI নিউজ রিলিজ হওয়ার ঠিক ৫ মিনিট আগে ও পরে Gold এবং USD পেয়ারে Spread অনেক বেড়ে যায় এবং দাম কয়েক সেকেন্ডে ১০০ পিপ ওঠানামা করতে পারে।</p>`,
         vid: `<p>YouTube সার্চ: <strong>"How to Use Forex Factory Economic Calendar & Trade News"</strong> (00:00 - 04:30)।</p>`,
-        mind: `<p><strong>⚠️ Trap Alert:</strong> হাই-ইমপ্যাক্ট নিউজ (যেমন NFP/FOMC) চলাকালীন জুয়ার মতো আন্দাজে ট্রেড নেবেন না। নিউজের পর মার্কেট শান্ত হলে তবেই ট্রেড করুন।</p>`,
+        mind: `<p><strong>⚠️ Trap Alert:</strong> হাই-ইমপ্যাক্ট নিউজ (যেমন NFP/FOMC) চলাকালীন আন্দাজে ট্রেড নেবেন না। নিউজের পর মার্কেট শান্ত হলে তবেই ট্রেড করুন।</p>`,
         hwPrompt: "Homework: NFP, CPI এবং FOMC-এর পূর্ণরূপ ও এগুলো কোন দেশের অর্থনীতির সাথে যুক্ত তা লিখুন।",
         quiz: [
             { q: "১. আমেরিকার মুদ্রাস্ফীতি (Inflation) মাপার প্রধান অর্থনৈতিক রিপোর্ট কোনটি?", opt: ["NFP", "CPI", "GDP", "COT"], a: 1 },
@@ -147,11 +147,11 @@ const eBook = [
     {
         id: 6, phase: "Phase 5: Risk Management & Strategy (১–২ মাস)", title: "অধ্যায় ৬: পজিশন সাইজিং, Risk-to-Reward, Drawdown ও ট্রেডিং প্ল্যান", unlocked: false, done: false, score: 0, tb: "", hw: "",
         rev: "Phase 4-এ আমরা ইকোনমিক ক্যালেন্ডার, NFP, CPI, FOMC, P/E Ratio এবং COT Report সম্পর্কে জেনেছি।",
-        theory: `<p><strong>ট্রেডিংয়ে টিকে থাকার গোল্ডেন সূত্রসমূহ:</strong><br>• <strong>১%–২% রিস্ক রুল (Position Sizing):</strong> আপনার মোট ক্যাপিটালের ১% বা সর্বোচ্চ ২%-এর বেশি ঝুঁকি একটি ট্রেডে কখনোই নেবেন না। যেমন: \$1,000 অ্যাকাউন্টে প্রতি ট্রেডে সর্বোচ্চ লস হবে \$10 (১%) বা \$20 (২%)।<br>• <strong>Risk-to-Reward Ratio (R:R):</strong> আপনি যদি \$10 ঝুঁকি (Stop Loss) নেন, তবে আপনার লক্ষ্য (Take Profit) হতে হবে কমপক্ষে \$20 (1:2 R:R) বা \$30 (1:3 R:R)। এতে অর্ধেক ট্রেডে লস করলেও দিনশেষে আপনি লাভে থাকবেন!<br>• <strong>Drawdown নিয়ন্ত্রণ:</strong> সর্বোচ্চ পুঁজি থেকে অ্যাকাউন্ট কত শতাংশ নিচে নেমেছে তাকে Drawdown বলে। টানা ৩টি ট্রেডে লস হলে ওই দিনের জন্য ট্রেডিং বন্ধ রাখতে হয়।<br>• <strong>Trading Plan:</strong> এন্ট্রি রুলস, এক্সিট রুলস এবং কনফার্মেশন চেকলিস্ট লিখিত আকারে রাখা।</p>`,
+        theory: `<p><strong>ট্রেডিংয়ে টিকে থাকার গোল্ডেন সূত্রসমূহ:</strong><br>• <strong>১%–২% রিস্ক রুল (Position Sizing):</strong> মোট ক্যাপিটালের ১% বা সর্বোচ্চ ২%-এর বেশি ঝুঁকি একটি ট্রেডে কখনোই নেবেন না। যেমন: \$1,000 অ্যাকাউন্টে প্রতি ট্রেডে সর্বোচ্চ লস হবে \$10 (১%) বা \$20 (২%)।<br>• <strong>Risk-to-Reward Ratio (R:R):</strong> আপনি যদি \$10 ঝুঁকি (Stop Loss) নেন, তবে আপনার লক্ষ্য (Take Profit) হতে হবে কমপক্ষে \$20 (1:2 R:R) বা \$30 (1:3 R:R)।<br>• <strong>Drawdown নিয়ন্ত্রণ:</strong> সর্বোচ্চ পুঁজি থেকে অ্যাকাউন্ট কত শতাংশ নিচে নেমেছে তাকে Drawdown বলে। টানা ৩টি ট্রেডে লস হলে ওই দিনের জন্য ট্রেডিং বন্ধ রাখতে হয়।<br>• <strong>Trading Plan:</strong> এন্ট্রি রুলস, এক্সিট রুলস এবং কনফার্মেশন চেকলিস্ট লিখিত আকারে রাখা।</p>`,
         real: `<p><strong>ব্যবসায়িক হিসাব:</strong> ধরুন, আপনি ১০টি ট্রেড নিলেন। এর মধ্যে ৬টি ট্রেডে \$10 করে লস হলো (মোট লস = \$60)। কিন্তু বাকি ৪টি ট্রেডে 1:3 R:R অনুযায়ী \$30 করে লাভ হলো (মোট লাভ = \$120)। ৪০% উইন রেট নিয়েও আপনার নিট লাভ থাকল <strong>+\$60</strong>!</p>`,
-        prac: `<p><strong>মার্কেট প্র্যাকটিক্যাল:</strong> প্রতিটি ট্রেড ওপেন করার সাথে সাথে <strong>Stop Loss (SL)</strong> এবং <strong>Take Profit (TP)</strong> সেট করুন। স্টপ-লস ছাড়া ট্রেড করা মানে ব্রেক ছাড়া গাড়ি চালানো।</p>`,
+        prac: `<p><strong>মার্কেট প্র্যাকটিক্যাল:</strong> প্রতিটি ট্রেড ওপেন করার সাথে সাথে <strong>Stop Loss (SL)</strong> এবং <strong>Take Profit (TP)</strong> সেট করুন।</p>`,
         vid: `<p>YouTube সার্চ: <strong>"Risk Management and Position Sizing in Trading Explained"</strong> (00:00 - 05:00)।</p>`,
-        mind: `<p><strong>⚠️ Trap Alert:</strong> লস রিকভার করার জন্য পরের ট্রেডে লট সাইজ দ্বিগুণ করা (Martingale/Revenge Trading) অ্যাকাউন্ট ধ্বংস করার সবচেয়ে দ্রুত উপায়।</p>`,
+        mind: `<p><strong>⚠️ Trap Alert:</strong> লস রিকভার করার জন্য পরের ট্রেডে লট সাইজ দ্বিগুণ করা (Revenge Trading) অ্যাকাউন্ট ধ্বংস করার সবচেয়ে দ্রুত উপায়।</p>`,
         hwPrompt: "Homework: $500 অ্যাকাউন্টে ২% রিস্ক নিলে প্রতি ট্রেডে সর্বোচ্চ লস কত ডলার হবে এবং 1:3 Risk-to-Reward অনুযায়ী লাভ কত ডলার হবে? হিসাব করে লিখুন।",
         quiz: [
             { q: "১. প্রফেশনাল রিস্ক ম্যানেজমেন্ট অনুযায়ী একটি একক ট্রেডে অ্যাকাউন্টের কত শতাংশ ঝুঁকি নেওয়া নিরাপদ?", opt: ["১% – ২%", "১০% – ২০%", "৫০%", "১০০%"], a: 0 },
@@ -195,8 +195,8 @@ const eBook = [
         ]
     }
 ];
-let chapters = JSON.parse(localStorage.getItem('ai_master_ebook_v1')) || eBook;
-function saveBook() { localStorage.setItem('ai_master_ebook_v1', JSON.stringify(chapters)); }
+let chapters = JSON.parse(localStorage.getItem('ai_master_ebook_live')) || eBook;
+function saveBook() { localStorage.setItem('ai_master_ebook_live', JSON.stringify(chapters)); }
 
 function nav(id, btn) {
     document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
@@ -222,6 +222,7 @@ function renderTOC() {
 
 function openChap(id) {
     const c = chapters.find(x => x.id === id) || chapters;
+    const savedApi = localStorage.getItem('gemini_api_key') || '';
     nav('p-read', document.getElementById('t-read'));
     let qHtml = c.quiz.map((q, i) => `<div class="q-box"><p><strong>${q.q}</strong></p>${q.opt.map((o, oi) => `<label class="opt"><input type="radio" name="q${i}" value="${oi}"> ${o}</label>`).join('')}</div>`).join('');
     document.getElementById('reader-box').innerHTML = `
@@ -233,13 +234,43 @@ function openChap(id) {
             <div class="step"><h3>৩. বাস্তব জীবনের উদাহরণ (Real-Life Example)</h3>${c.real}</div>
             <div class="step"><h3>৪. মার্কেট প্র্যাকটিক্যাল (Trading Practical)</h3>${c.prac}</div>
             <div class="step"><h3>৫. ভিডিও ক্লাস গাইড (৪–৫ মিনিট)</h3>${c.vid}</div>
-            <div class="step"><h3>৬. Student Question Box</h3><p style="font-size:0.84rem;">কোনো প্রশ্ন থাকলে এখানে নোট করুন এবং চ্যাটে মাস্টারকে জিজ্ঞাসা করুন:</p><textarea rows="2" placeholder="প্রশ্ন লিখুন..."></textarea></div>
+            <div class="step" style="border-left-color:var(--ai);">
+                <h3>৬. Live AI Master Question Box (সরাসরি AI উত্তর)</h3>
+                <p style="font-size:0.82rem; color:var(--muted);">যেকোনো প্রশ্ন করুন—AI Master সহজ বাংলায় বিস্তারিত ব্যাখ্যা ও উদাহরণসহ উত্তর দেবে:</p>
+                <input type="password" id="api-key-box" placeholder="এখানে আপনার ফ্রি Gemini API Key পেস্ট করুন (একবারই দিতে হবে)" value="${savedApi}" onchange="localStorage.setItem('gemini_api_key', this.value.trim())">
+                <textarea id="ai-q-box" rows="2" placeholder="আপনার প্রশ্ন লিখুন (যেমন: Liquidity না থাকলে মার্কেটে কী সমস্যা হয়?)..."></textarea>
+                <button class="btn" style="background:var(--ai);" onclick="askAI()">🤖 AI Master-কে জিজ্ঞাসা করুন</button>
+                <div id="ai-res-box" style="margin-top:10px; font-size:0.88rem;"></div>
+            </div>
             <div class="step" style="border-left-color:var(--danger);"><h3>৭. অধ্যায় পরীক্ষা (Lesson Test — পাস নম্বর: ৮০%)</h3>${qHtml}<button class="btn" onclick="grade(${c.id})">📝 পরীক্ষা জমা দিন ও নম্বর দেখুন</button><div id="msg-box"></div></div>
             <div class="step" style="border-left-color:var(--info);"><h3>৮. Teach Back Method (Banglish-এ বোঝান)</h3><p style="font-size:0.84rem;">নিজের ভাষায় Banglish-এ লিখুন এই অধ্যায় থেকে কী শিখলেন (কমপক্ষে ৪০ অক্ষর):</p><textarea id="tb-box" rows="4" placeholder="Ei odhyay theke ami bujhlam je...">${c.tb || ''}</textarea></div>
             <div class="step"><h3>৯. Trader's Mindset & Trap Alert</h3>${c.mind}</div>
             <div class="step"><h3>১০. Homework & পরবর্তী অধ্যায় আনলক</h3><p style="font-size:0.86rem;">${c.hwPrompt}</p><textarea id="hw-box" rows="3" placeholder="Homework লিখুন...">${c.hw || ''}</textarea><button class="btn" style="background:var(--warn); color:#000;" onclick="unlockChap(${c.id})">🔓 অধ্যায় শেষ — পরবর্তী অধ্যায় আনলক করুন</button></div>
         </div>`;
     window.scrollTo(0, 0);
+}
+
+async function askAI() {
+    const key = document.getElementById('api-key-box').value.trim() || localStorage.getItem('gemini_api_key');
+    const q = document.getElementById('ai-q-box').value.trim();
+    const out = document.getElementById('ai-res-box');
+    if (!key) return alert("⚠️ আগে ওপরে আপনার নতুন Gemini API Key পেস্ট করুন!");
+    if (!q) return alert("⚠️ আগে আপনার প্রশ্নটি লিখুন!");
+    localStorage.setItem('gemini_api_key', key);
+    out.innerHTML = `<div style="color:var(--warn); padding:8px;">⏳ AI Master আপনার প্রশ্নটি বিশ্লেষণ করছেন এবং উদাহরণ তৈরি করছেন...</div>`;
+    const prompt = `You are a strict, dedicated AI Trading Master teaching a Bengali student from zero to pro-advanced. Answer the following student question in simple Bengali (with English trading terms explained in Bengali), give a real-life market/shop example, and a practical trading example. Keep it clear and structured.\n\nQuestion: ${q}`;
+    try {
+        const res = await fetch(`https://googleapis.com{key}`, {
+            method: "POST", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+        });
+        const data = await res.json();
+        if (data.error) out.innerHTML = `<div class="fail">❌ API Key সমস্যা: ${data.error.message}</div>`;
+        else {
+            const ans = data.candidates.content.parts.text.replace(/\n/g, "<br>");
+            out.innerHTML = `<div class="pass" style="color:var(--text); background:#0b1120;"><strong>🎓 AI Master-এর ব্যাখ্যা:</strong><br><br>${ans}</div>`;
+        }
+    } catch (e) { out.innerHTML = `<div class="fail">❌ ইন্টারনেট সংযোগ পরীক্ষা করুন।</div>`; }
 }
 
 function grade(id) {
