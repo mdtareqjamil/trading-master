@@ -328,19 +328,37 @@ Instructions:
 function grade(id) {
     const c = chapters.find(x => x.id === id);
     let right = 0;
-    c.quiz.forEach((q, i) => { const s = document.querySelector(`input[name="q${i}"]:checked`); if (s && parseInt(s.value) === q.a) right++; });
+    let detailHtml = '<div style="margin-top:12px;">';
+
+    c.quiz.forEach((q, i) => {
+        const s = document.querySelector(`input[name="q${i}"]:checked`);
+        const userAns = s ? parseInt(s.value) : -1;
+        const isCorrect = userAns === q.a;
+        if (isCorrect) right++;
+
+        detailHtml += `
+            <div style="background:#0b1120; padding:10px; border-radius:6px; margin-bottom:8px; border-left:4px solid ${isCorrect ? 'var(--accent)' : 'var(--danger)'}; font-size:0.85rem;">
+                <strong>${q.q}</strong><br>
+                ${isCorrect 
+                    ? `<span style="color:var(--accent);">✅ আপনার উত্তর সঠিক: ${q.opt[q.a]}</span>` 
+                    : `<span style="color:var(--danger);">❌ আপনার উত্তর ভুল: ${userAns >= 0 ? q.opt[userAns] : 'কোনো উত্তর দেননি'}</span><br>
+                       <span style="color:var(--accent);">✔️ সঠিক উত্তর: ${q.opt[q.a]}</span>`
+                }
+            </div>`;
+    });
+    detailHtml += '</div>';
+
     const sc = Math.round((right / c.quiz.length) * 100);
-    c.score = sc; saveBook();
-    document.getElementById('msg-box').innerHTML = sc >= 80
-        ? `<div class="pass">🎉 পাস করেছেন! সঠিক উত্তর: ${right}/${c.quiz.length} | নম্বর: ${sc}%</div>`
-        : `<div class="fail">❌ ফেল করেছেন! নম্বর: ${sc}% (পাস করতে কমপক্ষে ৮০% লাগবে)। আবার পরীক্ষা দিন!</div>`;
+    c.score = sc;
+    saveBook();
+
+    const summary = sc >= 80
+        ? `<div class="pass">🎉 অভিনন্দন, পাস করেছেন! সঠিক উত্তর: ${right}/${c.quiz.length} | নম্বর: ${sc}%</div>`
+        : `<div class="fail">❌ ফেল করেছেন! নম্বর: ${sc}% (পাস করতে কমপক্ষে ৮০% লাগবে)। নিচের ভুলগুলো দেখে আবার পরীক্ষা দিন!</div>`;
+
+    document.getElementById('msg-box').innerHTML = summary + detailHtml;
 }
 
-function renderRep() {
-    const done = chapters.filter(x => x.done);
-    const avg = done.length ? Math.round(done.reduce((a, b) => a + b.score, 0) / done.length) : 0;
-    document.getElementById('rep-box').innerHTML = `<p>📖 <strong>সম্পন্ন অধ্যায়:</strong> ${done.length} / ${chapters.length} টি</p><p>🎯 <strong>গড় পরীক্ষার নম্বর:</strong> ${avg}%</p><p>🏅 <strong>স্টুডেন্ট র‍্যাঙ্ক:</strong> ${done.length === 8 ? '🎓 Graduated Pro-Advanced Trader' : (done.length >= 4 ? '📈 Intermediate Analyst' : '🌱 Beginner Learner')}</p>`;
-}
 
 function dlBackup() {
     const a = document.createElement('a');
