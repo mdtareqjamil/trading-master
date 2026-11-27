@@ -292,11 +292,13 @@ async function askAI() {
             localStorage.removeItem('gemini_api_key');
             resetApiKey();
             out.innerHTML = `<div class="fail">❌ API সমস্যা: ${data.error.message}</div>`;
-        } else {
-            const rawText = data.candidates.content.parts.text;
-            const ans = rawText.replace(/\n/g, "<br>");
-            out.innerHTML = `<div class="pass" style="color:var(--text); background:#0b1120;"><strong>🎓 AI Master-এর ব্যাখ্যা:</strong><br><br>${ans}</div>`;
-        }
+             } else if (data.candidates && data.candidates[0] && data.candidates[0].content) {
+         const rawText = data.candidates[0].content.parts[0].text;
+         const ans = rawText.replace(/\n/g, "<br>");
+         out.innerHTML = `<div class="pass" style="color:var(--text); background:#0b1120;"><strong>🎓 AI Master-এর ব্যাখ্যা:</strong><br><br>${ans}</div>`;
+     } else {
+         out.innerHTML = `<div class="fail">⚠️ সার্ভার থেকে অপ্রত্যাশিত উত্তর এসেছে: ${JSON.stringify(data)}</div>`;
+     }
     } catch (e) {
         out.innerHTML = `<div class="fail">❌ ত্রুটি: ${e.message}</div>`;
     }
