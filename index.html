@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Trading Master - Study Hub</title>
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --bg-hover: #334155;
+            --accent: #10b981;
+            --accent-hover: #059669;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --warning: #f59e0b;
+            --info: #3b82f6;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: var(--bg-dark); color: var(--text-main); line-height: 1.6; padding-bottom: 70px; }
+        header { background: linear-gradient(135deg, #064e3b 0%, #0f172a 100%); padding: 20px; text-align: center; border-bottom: 2px solid var(--accent); position: sticky; top: 0; z-index: 100; }
+        header h1 { font-size: 1.5rem; color: var(--accent); letter-spacing: 0.5px; }
+        header p { font-size: 0.85rem; color: var(--text-muted); }
+        .nav-tabs { display: flex; justify-content: space-around; background-color: var(--bg-card); border-bottom: 1px solid var(--border); position: sticky; top: 82px; z-index: 99; }
+        .nav-btn { flex: 1; padding: 12px 5px; background: none; border: none; color: var(--text-muted); font-weight: bold; font-size: 0.85rem; cursor: pointer; border-bottom: 3px solid transparent; transition: 0.3s; }
+        .nav-btn.active { color: var(--accent); border-bottom: 3px solid var(--accent); background-color: rgba(16, 185, 129, 0.1); }
+        .container { max-width: 800px; margin: 20px auto; padding: 0 15px; }
+        .section { display: none; animation: fadeIn 0.3s ease-in-out; }
+        .section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+        .card { background-color: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 18px; margin-bottom: 15px; }
+        .card h2 { font-size: 1.15rem; color: var(--accent); margin-bottom: 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+        .progress-container { background-color: var(--bg-dark); border-radius: 20px; height: 22px; width: 100%; overflow: hidden; margin: 10px 0; border: 1px solid var(--border); }
+        .progress-bar { background: linear-gradient(90deg, #059669, #10b981); height: 100%; width: 0%; text-align: center; font-size: 0.75rem; font-weight: bold; line-height: 22px; color: #fff; transition: width 0.4s ease; }
+        .step-item { display: flex; align-items: flex-start; padding: 10px; border-bottom: 1px solid var(--border); cursor: pointer; transition: 0.2s; }
+        .step-item:hover { background-color: var(--bg-hover); border-radius: 6px; }
+        .step-item:last-child { border-bottom: none; }
+        .step-item input[type="checkbox"] { margin-top: 5px; margin-right: 12px; width: 18px; height: 18px; accent-color: var(--accent); cursor: pointer; }
+        .step-text strong { display: block; color: var(--text-main); font-size: 0.95rem; }
+        .step-text span { font-size: 0.82rem; color: var(--text-muted); }
+        .golden-rule { background-color: rgba(245, 158, 11, 0.15); border-left: 4px solid var(--warning); padding: 12px; border-radius: 6px; margin-top: 15px; font-size: 0.88rem; }
+        .golden-rule strong { color: var(--warning); }
+        .phase-item { display: flex; justify-content: space-between; align-items: center; padding: 12px; background-color: var(--bg-dark); border: 1px solid var(--border); border-radius: 8px; margin-bottom: 10px; }
+        .phase-info h3 { font-size: 0.95rem; color: var(--text-main); }
+        .phase-info p { font-size: 0.8rem; color: var(--text-muted); }
+        select, input[type="text"], input[type="number"], textarea { width: 100%; padding: 10px; margin-top: 6px; margin-bottom: 12px; background-color: var(--bg-dark); border: 1px solid var(--border); border-radius: 6px; color: var(--text-main); font-size: 0.9rem; }
+        .btn { background-color: var(--accent); color: #fff; border: none; padding: 10px 16px; border-radius: 6px; font-weight: bold; cursor: pointer; width: 100%; font-size: 0.95rem; transition: 0.3s; }
+        .btn:hover { background-color: var(--accent-hover); }
+        .btn-danger { background-color: #ef4444; margin-top: 10px; }
+        .btn-danger:hover { background-color: #dc2626; }
+        .btn-info { background-color: var(--info); margin-top: 8px; }
+        .btn-info:hover { background-color: #2563eb; }
+        .skill-row { margin-bottom: 12px; }
+        .skill-header { display: flex; justify-content: space-between; font-size: 0.88rem; margin-bottom: 4px; }
+        input[type="range"] { width: 100%; accent-color: var(--accent); }
+        .journal-entry { background-color: var(--bg-dark); border-left: 3px solid var(--accent); padding: 12px; border-radius: 6px; margin-top: 10px; font-size: 0.88rem; }
+        .journal-entry small { color: var(--text-muted); display: block; margin-bottom: 5px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>📈 AI Trading Master Hub</h1>
+    <p>Basic to Pro-Advanced Structured Learning System</p>
+</header>
+
+<div class="nav-tabs">
+    <button class="nav-btn active" onclick="openTab('lesson-tab', this)">১০-ধাপ ক্লাস</button>
+    <button class="nav-btn" onclick="openTab('roadmap-tab', this)">রোডম্যাপ</button>
+    <button class="nav-btn" onclick="openTab('journal-tab', this)">জার্নাল ও নোট</button>
+    <button class="nav-btn" onclick="openTab('report-tab', this)">রিপোর্ট ও ব্যাকআপ</button>
+</div>
+
+<div class="container">
+    <!-- TAB 1: 10-STEP LESSON TRACKER -->
+    <div id="lesson-tab" class="section active">
+        <div class="card">
+            <h2>🎯 বর্তমান লেসন ট্র্যাকার</h2>
+            <label for="current-lesson">বর্তমান লেসনের নাম লিখুন:</label>
+            <input type="text" id="current-lesson" placeholder="যেমন: Phase 1 - Lesson 1: What is Trading?" oninput="saveData()">
+            <div class="progress-container">
+                <div class="progress-bar" id="lesson-progress-bar">0%</div>
+            </div>
+            <p style="font-size: 0.8rem; color: var(--text-muted); text-align: right;">প্রতিটি ধাপ শেষ হলে টিক দিন</p>
+        </div>
+
+        <div class="card">
+            <h2>📋 প্রতিটি Lesson-এর ১০টি বাধ্যতামূলক ধাপ</h2>
+            <div id="steps-list">
+                <label class="step-item"><input type="checkbox" class="step-check" onchange="updateProgress()"><div class="step-text"><strong>১. আগের Lesson Revision (৫ মিনিট)</strong><span>আগের ক্লাসের মূল বিষয়গুলো মনে করে ঝালাই করা।</span></div></label>
+                <label class="step-item"><input type="checkbox" class="step-check" onchange="updateProgress()"><div class="step-text"><strong>২. Theory Class</strong><span>শূন্য থেকে সহজ বাংলায় ব্যাখ্যা ও প্রতিটি ইংরেজি শব্দের অর্থ শেখা।</span></div></label>
+                <label class="step-item"><input type="checkbox" class="step-check" onchange="updateProgress()"><div class="step-text"><strong>৩. Real-Life Example</strong><span>দোকান, বাজার, ব্যবসা ও টাকা-পয়সার বাস্তব হিসাব দিয়ে বোঝা।</span></div></label>
+                <label class="step-item"><input type="checkbox" class="step-check" onchange="updateProgress()"><div class="step-text"><strong>৪. Trading Practical</strong><span>বাস্তব Stock, Forex, Gold বা Crypto চার্টের উদাহরণ দেখা।</span></div></label>
+                <label class="step-item"><input type="checkbox" class="step-check" onchange="updateProgress()"><div class="step-text"><strong>৫. Video Class (৪-৫ মিনিট)</strong><span>নির্দিষ্ট Timestamp অনুযায়ী প্রাসঙ্গিক ভিডিও ক্লাস দেখা।</span></div></label>
+                <label class="step-item"><input type="checkbox" class="step-check" onchange="updateProgress()"><div class="step-text"><strong>৬. Student Question Box</strong><span>সকল কনফিউশন প্রশ্ন করে ক্লিয়ার করা (টেস্ট পরিবর্তন ছাড়াই)।</span></div></label>
+                <label class="step-item"><input type="checkbox" class="step-check" onchange="updateProgress()"><div class="step-text"><strong>৭. Lesson Test (Hardcore Verification)</strong><span>MCQ, গাণিতিক হিসাব ও বাস্তব পরিস্থিতিভিত্তিক কঠিন পরীক্ষা দেওয়া।</span></div></label>
+                <label class="step-item"><input type="checkbox" class="step-check" onchange="updateProgress()"><div class="step-text"><strong>৮. Teach Back Method (Banglish)</strong><span>নিজের ভাষায় Banglish-এ মাস্টারকে পুরো বিষয়টি বুঝিয়ে বলা।</span></div></label>
+                <label class="step-item"><input type="checkbox" class="step-check" onchange="updateProgress()"><div class="step-text"><strong>৯. Trader's Mindset & Trap Alert</strong><span>এই টপিকে সাধারণ ট্রেডাররা কী কী মনস্তাত্ত্বিক ভুল করে তা জানা।</span></div></label>
+                <label class="step-item"><input type="checkbox" class="step-check" onchange="updateProgress()"><div class="step-text"><strong>১০. Homework & Evaluation</strong><span>"আজকের ক্লাস শেষ" বলে হোমওয়ার্ক নেওয়া ও পরের ক্লাসে জমা দেওয়া।</span></div></label>
+            </div>
+            <button class="btn btn-danger" onclick="resetLesson()">নতুন Lesson শুরু করুন (Reset Checkboxes)</button>
+            <div class="golden-rule">
+                <strong>⚠️ মাস্টারের চূড়ান্ত নিয়ম (Golden Rule):</strong> আপনি যতক্ষণ না <em>Teach Back</em>-এ নিজে বুঝিয়ে বলতে পারছেন এবং কঠিন টেস্ট ও বাস্তব উদাহরণ সমাধান করতে পারছেন, ততক্ষণ পরবর্তী লেসনে যাওয়া নিষিদ্ধ!
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB 2: MASTER ROADMAP -->
+    <div id="roadmap-tab" class="section">
+        <div class="card">
+            <h2>🗺️ Master Learning Roadmap (৮টি পর্যায়)</h2>
+            <div id="roadmap-list">
+                <div class="phase-item"><div class="phase-info"><h3>Phase 1: Financial Market Foundation</h3><p>সময়সীমা: ১ মাস | বাজারের মূল ভিত্তি ও টার্মিনোলজি</p></div><select class="phase-status" onchange="saveData()" style="width: 120px; margin:0;"><option value="Running">চলমান</option><option value="Completed">সম্পন্ন ✅</option><option value="Pending">বাকি আছে</option></select></div>
+                <div class="phase-item"><div class="phase-info"><h3>Phase 2: Market & Trading Knowledge</h3><p>সময়সীমা: ১–২ মাস | Stock, Forex, Gold ও Crypto-র ধরন</p></div><select class="phase-status" onchange="saveData()" style="width: 120px; margin:0;"><option value="Pending">বাকি আছে</option><option value="Running">চলমান</option><option value="Completed">সম্পন্ন ✅</option></select></div>
+                <div class="phase-item"><div class="phase-info"><h3>Phase 3: Technical Analysis</h3><p>সময়সীমা: ২ মাস | চার্ট, ক্যান্ডেলস্টিক, সাপোর্ট-রেজিস্ট্যান্স</p></div><select class="phase-status" onchange="saveData()" style="width: 120px; margin:0;"><option value="Pending">বাকি আছে</option><option value="Running">চলমান</option><option value="Completed">সম্পন্ন ✅</option></select></div>
+                <div class="phase-item"><div class="phase-info"><h3>Phase 4: Fundamental Analysis</h3><p>সময়সীমা: ১ মাস | ইকোনমিক নিউজ, ডেটা ও কোম্পানি বিশ্লেষণ</p></div><select class="phase-status" onchange="saveData()" style="width: 120px; margin:0;"><option value="Pending">বাকি আছে</option><option value="Running">চলমান</option><option value="Completed">সম্পন্ন ✅</option></select></div>
+                <div class="phase-item"><div class="phase-info"><h3>Phase 5: Risk Management & Strategy</h3><p>সময়সীমা: ১–২ মাস | পুঁজি রক্ষা, পজিশন সাইজিং ও স্ট্র্যাটেজি</p></div><select class="phase-status" onchange="saveData()" style="width: 120px; margin:0;"><option value="Pending">বাকি আছে</option><option value="Running">চলমান</option><option value="Completed">সম্পন্ন ✅</option></select></div>
+                <div class="phase-item"><div class="phase-info"><h3>Phase 6: Trading Psychology & Journaling</h3><p>সময়সীমা: চলমান | আবেগ, ভয় ও লোভ নিয়ন্ত্রণ</p></div><select class="phase-status" onchange="saveData()" style="width: 120px; margin:0;"><option value="Running">চলমান</option><option value="Completed">সম্পন্ন ✅</option><option value="Pending">বাকি আছে</option></select></div>
+                <div class="phase-item"><div class="phase-info"><h3>Phase 7: Backtesting & Demo Trading</h3><p>সময়সীমা: ২–৩ মাস | ভার্চুয়াল ফান্ডে লাইভ প্র্যাকটিস</p></div><select class="phase-status" onchange="saveData()" style="width: 120px; margin:0;"><option value="Pending">বাকি আছে</option><option value="Running">চলমান</option><option value="Completed">সম্পন্ন ✅</option></select></div>
+                <div class="phase-item"><div class="phase-info"><h3>Phase 8: Advanced Practice & Mastery</h3><p>সময়সীমা: প্রয়োজন অনুযায়ী | প্রফেশনাল লাইভ মার্কেট দক্ষতা</p></div><select class="phase-status" onchange="saveData()" style="width: 120px; margin:0;"><option value="Pending">বাকি আছে</option><option value="Running">চলমান</option><option value="Completed">সম্পন্ন ✅</option></select></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>🏆 পরীক্ষা ও প্রজেক্ট কাউন্টার</h2>
+            <div style="display: flex; gap: 10px; text-align: center;">
+                <div style="flex:1; background: var(--bg-dark); padding: 12px; border-radius: 8px; border: 1px solid var(--border);">
+                    <label style="font-size: 0.8rem; color: var(--text-muted);">সম্পন্ন লেসন সংখ্যা</label>
+                    <input type="number" id="lesson-count" value="0" min="0" oninput="saveData()" style="text-align: center; font-size: 1.2rem; font-weight: bold; color: var(--accent);">
+                    <small style="font-size: 0.75rem; color: var(--warning);">প্রতি ৬ লেসনে ১টি Weekly Exam</small>
+                </div>
+                <div style="flex:1; background: var(--bg-dark); padding: 12px; border-radius: 8px; border: 1px solid var(--border);">
+                    <label style="font-size: 0.8rem; color: var(--text-muted);">Monthly Practical Project</label>
+                    <input type="number" id="project-count" value="0" min="0" oninput="saveData()" style="text-align: center; font-size: 1.2rem; font-weight: bold; color: var(--accent);">
+                    <small style="font-size: 0.75rem; color: var(--text-muted);">শেয়ার / ফরেক্স / গোল্ড চার্ট বিশ্লেষণ</small>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- TAB 3: JOURNAL & NOTES -->
+    <div id="journal-tab" class="section">
+        <div class="card">
+            <h2>✍️ Teach Back & Trading Journal (ভুলের খাতা)</h2>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px;">আজকের ক্লাসে কী শিখলেন তা Banglish-এ এখানে লিখে প্র্যাকটিস করুন অথবা আপনার ট্রেড অ্যানালাইসিস নোট করে রাখুন।</p>
+            <select id="note-type">
+                <option value="Teach Back Note">🗣️ Teach Back Note (ক্লাসের সারাংশ)</option>
+                <option value="Homework">📚 Homework (বাড়ির কাজ)</option>
+                <option value="Trading Journal">📉 Trading Journal (ট্রেড ও ভুলের খাতা)</option>
+                <option value="Case Study">🔍 Live Market Case Study</option>
+            </select>
+            <input type="text" id="note-title" placeholder="শিরোনাম লিখুন (যেমন: Lesson 1 Teach Back বা Gold Chart Analysis)">
+            <textarea id="note-content" rows="4" placeholder="এখানে বিস্তারিত লিখুন..."></textarea>
+            <button class="btn" onclick="addJournal()">নোট সেভ করুন</button>
+        </div>
+        <div class="card">
+            <h2>🗂️ সংরক্ষিত নোট ও জার্নালসমূহ</h2>
+            <div id="journal-list"><p style="font-size: 0.85rem; color: var(--text-muted);">এখনো কোনো নোট সেভ করা হয়নি।</p></div>
+        </div>
+    </div>
+
+    <!-- TAB 4: PROGRESS REPORT & BACKUP -->
+    <div id="report-tab" class="section">
+        <div class="card">
+            <h2>📊 Master Progress Report Card</h2>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">প্রতিটি পর্যায় শেষে মাস্টারের মূল্যায়ন অনুযায়ী আপনার স্কোর আপডেট করুন (১০০-এর মধ্যে):</p>
+            <div class="skill-row"><div class="skill-header"><span>১. Theory Knowledge</span><span id="val-theory">0%</span></div><input type="range" id="skill-theory" min="0" max="100" value="0" oninput="updateSkills()"></div>
+            <div class="skill-row"><div class="skill-header"><span>২. Practical Chart Reading</span><span id="val-practical">0%</span></div><input type="range" id="skill-practical" min="0" max="100" value="0" oninput="updateSkills()"></div>
+            <div class="skill-row"><div class="skill-header"><span>৩. Lesson & Weekly Test Score</span><span id="val-test">0%</span></div><input type="range" id="skill-test" min="0" max="100" value="0" oninput="updateSkills()"></div>
+            <div class="skill-row"><div class="skill-header"><span>৪. Risk Management</span><span id="val-risk">0%</span></div><input type="range" id="skill-risk" min="0" max="100" value="0" oninput="updateSkills()"></div>
+            <div class="skill-row"><div class="skill-header"><span>৫. Trading Psychology & Discipline</span><span id="val-psych">0%</span></div><input type="range" id="skill-psych" min="0" max="100" value="0" oninput="updateSkills()"></div>
+            <div style="margin-top: 20px; padding: 15px; background: var(--bg-dark); border-radius: 8px; text-align: center; border: 1px solid var(--accent);">
+                <h3 style="color: var(--text-muted); font-size: 0.9rem;">সামগ্রিক দক্ষতা (Overall Mastery)</h3>
+                <div id="overall-score" style="font-size: 2rem; font-weight: bold; color: var(--accent);">0%</div>
+                <p id="master-rank" style="font-size: 0.85rem; color: var(--warning);">Rank: Beginner Learner</p>
+            </div>
+        </div>
+        <div class="card">
+            <h2>☁️ অন্য ডিভাইসে ডেটা ট্রান্সফার (Backup & Restore)</h2>
+            <p style="font-size: 0.83rem; color: var(--text-muted); margin-bottom: 10px;">ফোন পরিবর্তন করলে বা অন্য ডিভাইস থেকে অ্যাপটি চালালে নিচের বাটন দিয়ে আপনার সব প্রগ্রেস ও জার্নাল ব্যাকআপ ও রিস্টোর করুন:</p>
+            <button class="btn" onclick="exportData()">📥 Backup Data (ফাইল ডাউনলোড করুন)</button>
+            <input type="file" id="import-file" accept=".json" style="display: none;" onchange="importData(event)">
+            <button class="btn btn-info" onclick="document.getElementById('import-file').click()">📤 Restore Data (ফাইল আপলোড করুন)</button>
+        </div>
+    </div>
+</div>
+<script>
+    function openTab(tabId, btn) {
+        document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById(tabId).classList.add('active');
+        btn.classList.add('active');
+    }
+    function updateProgress() {
+        const checks = document.querySelectorAll('.step-check');
+        let checkedCount = 0; const checkStates = [];
+        checks.forEach(c => { if (c.checked) checkedCount++; checkStates.push(c.checked); });
+        const percent = Math.round((checkedCount / checks.length) * 100);
+        const bar = document.getElementById('lesson-progress-bar');
+        bar.style.width = percent + '%'; bar.innerText = percent + '%';
+        localStorage.setItem('tm_checks', JSON.stringify(checkStates));
+    }
+    function resetLesson() {
+        if(confirm("আপনি কি নিশ্চিত যে এই লেসনটি শেষ করেছেন এবং নতুন লেসনের জন্য চেকবক্স রিসেট করতে চান?")) {
+            document.querySelectorAll('.step-check').forEach(c => c.checked = false);
+            let countInput = document.getElementById('lesson-count');
+            countInput.value = parseInt(countInput.value || 0) + 1;
+            updateProgress(); saveData();
+            alert("অভিনন্দন! আপনার সম্পন্ন লেসন সংখ্যা ১ বৃদ্ধি পেয়েছে।");
+        }
+    }
+    function updateSkills() {
+        const skills = ['theory', 'practical', 'test', 'risk', 'psych'];
+        let total = 0; const skillData = {};
+        skills.forEach(s => {
+            const val = parseInt(document.getElementById('skill-' + s).value);
+            document.getElementById('val-' + s).innerText = val + '%';
+            total += val; skillData[s] = val;
+        });
+        const avg = Math.round(total / skills.length);
+        document.getElementById('overall-score').innerText = avg + '%';
+        let rank = "Beginner Learner (শুরু পর্যায়)";
+        if (avg >= 85) rank = "Pro-Advanced Trader (মাস্টার লেভেল) 🏆";
+        else if (avg >= 65) rank = "Intermediate Analyst (দক্ষ বিশ্লেষক) 📈";
+        else if (avg >= 35) rank = "Developing Trader (উন্নতিশীল) 📊";
+        document.getElementById('master-rank').innerText = "Rank: " + rank;
+        localStorage.setItem('tm_skills', JSON.stringify(skillData));
+    }
+    function addJournal() {
+        const type = document.getElementById('note-type').value;
+        const title = document.getElementById('note-title').value.trim();
+        const content = document.getElementById('note-content').value.trim();
+        if (!title || !content) { alert("দয়া করে শিরোনাম এবং বিস্তারিত উভয়ই লিখুন!"); return; }
+        const notes = JSON.parse(localStorage.getItem('tm_notes') || '[]');
+        const date = new Date().toLocaleDateString('bn-BD', { day: 'numeric', month: 'short', year: 'numeric' });
+        notes.unshift({ type, title, content, date });
+        localStorage.setItem('tm_notes', JSON.stringify(notes));
+        document.getElementById('note-title').value = ''; document.getElementById('note-content').value = '';
+        renderNotes();
+    }
+    function deleteNote(index) {
+        if(confirm("এই নোটটি মুছে ফেলতে চান?")) {
+            const notes = JSON.parse(localStorage.getItem('tm_notes') || '[]');
+            notes.splice(index, 1);
+            localStorage.setItem('tm_notes', JSON.stringify(notes));
+            renderNotes();
+        }
+    }
+    function renderNotes() {
+        const notes = JSON.parse(localStorage.getItem('tm_notes') || '[]');
+        const list = document.getElementById('journal-list');
+        if (notes.length === 0) { list.innerHTML = '<p style="font-size: 0.85rem; color: var(--text-muted);">এখনো কোনো নোট সেভ করা হয়নি।</p>'; return; }
+        list.innerHTML = notes.map((n, idx) => `<div class="journal-entry"><small>[${n.type}] • ${n.date} <span style="float:right; color:#ef4444; cursor:pointer;" onclick="deleteNote(${idx})">[মুছুন]</span></small><strong style="color: var(--accent); display:block; margin-bottom:4px;">${n.title}</strong><p style="white-space: pre-wrap;">${n.content}</p></div>`).join('');
+    }
+    function saveData() {
+        localStorage.setItem('tm_current_lesson', document.getElementById('current-lesson').value);
+        localStorage.setItem('tm_lesson_count', document.getElementById('lesson-count').value);
+        localStorage.setItem('tm_project_count', document.getElementById('project-count').value);
+        const statuses = []; document.querySelectorAll('.phase-status').forEach(s => statuses.push(s.value));
+        localStorage.setItem('tm_phases', JSON.stringify(statuses));
+    }
+    function loadData() {
+        if (localStorage.getItem('tm_current_lesson')) document.getElementById('current-lesson').value = localStorage.getItem('tm_current_lesson');
+        if (localStorage.getItem('tm_lesson_count')) document.getElementById('lesson-count').value = localStorage.getItem('tm_lesson_count');
+        if (localStorage.getItem('tm_project_count')) document.getElementById('project-count').value = localStorage.getItem('tm_project_count');
+        const checkStates = JSON.parse(localStorage.getItem('tm_checks') || '[]');
+        if (checkStates.length > 0) { document.querySelectorAll('.step-check').forEach((c, i) => { c.checked = checkStates[i] || false; }); updateProgress(); }
+        const statuses = JSON.parse(localStorage.getItem('tm_phases') || '[]');
+        if (statuses.length > 0) { document.querySelectorAll('.phase-status').forEach((s, i) => { if (statuses[i]) s.value = statuses[i]; }); }
+        const skillData = JSON.parse(localStorage.getItem('tm_skills') || 'null');
+        if (skillData) { Object.keys(skillData).forEach(k => { document.getElementById('skill-' + k).value = skillData[k]; }); updateSkills(); }
+        renderNotes();
+    }
+    function exportData() {
+        const allData = {
+            tm_current_lesson: localStorage.getItem('tm_current_lesson'), tm_lesson_count: localStorage.getItem('tm_lesson_count'),
+            tm_project_count: localStorage.getItem('tm_project_count'), tm_checks: localStorage.getItem('tm_checks'),
+            tm_phases: localStorage.getItem('tm_phases'), tm_skills: localStorage.getItem('tm_skills'), tm_notes: localStorage.getItem('tm_notes')
+        };
+        const blob = new Blob([JSON.stringify(allData)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob); const a = document.createElement('a');
+        a.href = url; a.download = 'trading-master-backup.json'; a.click();
+    }
+    function importData(event) {
+        const file = event.target.files[0]; if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            try {
+                const data = JSON.parse(e.target.result);
+                Object.keys(data).forEach(key => { if (data[key] !== null) localStorage.setItem(key, data[key]); });
+                loadData(); alert("✅ আপনার সব ডেটা সফলভাবে রিস্টোর হয়েছে!");
+            } catch (err) { alert("❌ ভুল ফাইল! সঠিক ব্যাকআপ (.json) ফাইল আপলোড করুন।"); }
+        };
+        reader.readAsText(file);
+    }
+    window.onload = loadData;
+</script>
+</body>
+</html>
