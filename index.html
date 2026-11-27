@@ -306,24 +306,6 @@ async function askAI() {
     out.innerHTML = `<div class="fail">⚠️ সার্ভার বার্তা: ${lastError || 'দয়া করে কয়েক সেকেন্ড পর আবার চেষ্টা করুন।'}</div>`;
 }
 
-        } catch (e) {}
-    }
-    out.innerHTML = `<div class="fail">⏳ সার্ভার এই মুহূর্তে অতিরিক্ত ব্যস্ত। ১০ সেকেন্ড পর আবার বাটনে চাপ দিন!</div>`;
-}
-function grade(id) {
-    const c = chapters.find(x => x.id === id);
-    let right = 0;
-    c.quiz.forEach((q, i) => {
-        const s = document.querySelector(`input[name="q${i}"]:checked`);
-        if (s && parseInt(s.value) === q.a) right++;
-    });
-    const sc = Math.round((right / c.quiz.length) * 100);
-    c.score = sc;
-    saveBook();
-    document.getElementById('msg-box').innerHTML = sc >= 80
-        ? `<div class="pass">🎉 পাস করেছেন! সঠিক উত্তর: ${right}/${c.quiz.length} | নম্বর: ${sc}%</div>`
-        : `<div class="fail">❌ ফেল করেছেন! নম্বর: ${sc}% (পাস করতে কমপক্ষে ৮০% লাগবে)। আবার পড়ে পরীক্ষা দিন!</div>`;
-}
 
 function unlockChap(id) {
     const c = chapters.find(x => x.id === id);
