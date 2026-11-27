@@ -195,8 +195,8 @@ const eBook = [
         ]
     }
 ];
-let chapters = JSON.parse(localStorage.getItem('ai_master_ebook_live')) || eBook;
-function saveBook() { localStorage.setItem('ai_master_ebook_live', JSON.stringify(chapters)); }
+let chapters = JSON.parse(localStorage.getItem('ai_master_ebook_v4')) || eBook;
+function saveBook() { localStorage.setItem('ai_master_ebook_v4', JSON.stringify(chapters)); }
 
 function nav(id, btn) {
     document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
@@ -237,7 +237,12 @@ function openChap(id) {
             <div class="step" style="border-left-color:var(--ai);">
                 <h3>৬. Live AI Master Question Box (সরাসরি AI উত্তর)</h3>
                 <p style="font-size:0.82rem; color:var(--muted);">যেকোনো প্রশ্ন করুন—AI Master সহজ বাংলায় বিস্তারিত ব্যাখ্যা ও উদাহরণসহ উত্তর দেবে:</p>
-                <input type="password" id="api-key-box" placeholder="এখানে আপনার ফ্রি Gemini API Key পেস্ট করুন (একবারই দিতে হবে)" value="${savedApi}" onchange="localStorage.setItem('gemini_api_key', this.value.trim())">
+                <div id="api-setup-wrap" style="display:${savedApi ? 'none' : 'block'}; margin-top:6px;">
+                    <input type="password" id="api-key-box" placeholder="এখানে আপনার নতুন ফ্রি Gemini API Key পেস্ট করুন (একবারই দিতে হবে)" value="${savedApi}">
+                </div>
+                <div id="api-saved-badge" style="display:${savedApi ? 'block' : 'none'}; font-size:0.78rem; color:var(--accent); margin-top:4px;">
+                    ✅ API Key মেমোরিতে সংরক্ষিত আছে <span style="color:var(--warn); cursor:pointer; text-decoration:underline; margin-left:8px;" onclick="resetApiKey()">[API Key পরিবর্তন]</span>
+                </div>
                 <textarea id="ai-q-box" rows="2" placeholder="আপনার প্রশ্ন লিখুন (যেমন: Liquidity না থাকলে মার্কেটে কী সমস্যা হয়?)..."></textarea>
                 <button class="btn" style="background:var(--ai);" onclick="askAI()">🤖 AI Master-কে জিজ্ঞাসা করুন</button>
                 <div id="ai-res-box" style="margin-top:10px; font-size:0.88rem;"></div>
@@ -249,17 +254,31 @@ function openChap(id) {
         </div>`;
     window.scrollTo(0, 0);
 }
+function resetApiKey() {
+    document.getElementById('api-setup-wrap').style.display = 'block';
+    document.getElementById('api-saved-badge').style.display = 'none';
+}
 
 async function askAI() {
-    const key = document.getElementById('api-key-box').value.trim() || localStorage.getItem('gemini_api_key');
+    const inputEl = document.getElementById('api-key-box');
+    const typedKey = inputEl ? inputEl.value.trim() : '';
+    const savedKey = localStorage.getItem('gemini_api_key') || '';
+    const key = typedKey || savedKey;
+
     const q = document.getElementById('ai-q-box').value.trim();
     const out = document.getElementById('ai-res-box');
-    if (!key) return alert("⚠️ আগে ওপরে আপনার নতুন Gemini API Key পেস্ট করুন!");
+
+    if (!key) return alert("⚠️ আগে ওপরে আপনার ফ্রি Gemini API Key পেস্ট করুন!");
     if (!q) return alert("⚠️ আগে আপনার প্রশ্নটি লিখুন!");
+
     localStorage.setItem('gemini_api_key', key);
+    if (document.getElementById('api-setup-wrap')) document.getElementById('api-setup-wrap').style.display = 'none';
+    if (document.getElementById('api-saved-badge')) document.getElementById('api-saved-badge').style.display = 'block';
+
     out.innerHTML = `<div style="color:var(--warn); padding:8px;">⏳ AI Master আপনার প্রশ্নটি বিশ্লেষণ করছেন এবং উদাহরণ তৈরি করছেন...</div>`;
     const prompt = `You are a strict, dedicated AI Trading Master teaching a Bengali student from zero to pro-advanced. Answer the following student question in simple Bengali (with English trading terms explained in Bengali), give a real-life market/shop example, and a practical trading example. Keep it clear and structured.\n\nQuestion: ${q}`;
     const apiUrl = "https://googleapis.com" + key;
+
     try {
         const res = await fetch(apiUrl, {
             method: "POST",
@@ -269,8 +288,9 @@ async function askAI() {
         const data = await res.json();
         if (data.error) {
             out.innerHTML = `<div class="fail">❌ API Key সমস্যা: ${data.error.message}</div>`;
+            resetApiKey();
         } else {
-            const rawText = data.candidates[0].content.parts[0].text;
+            const rawText = data.candidates.content.parts.text;
             const ans = rawText.replace(/\n/g, "<br>");
             out.innerHTML = `<div class="pass" style="color:var(--text); background:#0b1120;"><strong>🎓 AI Master-এর ব্যাখ্যা:</strong><br><br>${ans}</div>`;
         }
@@ -279,13 +299,16 @@ async function askAI() {
     }
 }
 
-
 function grade(id) {
     const c = chapters.find(x => x.id === id);
     let right = 0;
-    c.quiz.forEach((q, i) => { const s = document.querySelector(`input[name="q${i}"]:checked`); if (s && parseInt(s.value) === q.a) right++; });
+    c.quiz.forEach((q, i) => {
+        const s = document.querySelector(`input[name="q${i}"]:checked`);
+        if (s && parseInt(s.value) === q.a) right++;
+    });
     const sc = Math.round((right / c.quiz.length) * 100);
-    c.score = sc; saveBook();
+    c.score = sc;
+    saveBook();
     document.getElementById('msg-box').innerHTML = sc >= 80
         ? `<div class="pass">🎉 পাস করেছেন! সঠিক উত্তর: ${right}/${c.quiz.length} | নম্বর: ${sc}%</div>`
         : `<div class="fail">❌ ফেল করেছেন! নম্বর: ${sc}% (পাস করতে কমপক্ষে ৮০% লাগবে)। আবার পড়ে পরীক্ষা দিন!</div>`;
@@ -298,27 +321,48 @@ function unlockChap(id) {
     if (c.score < 80) return alert("⚠️ আগে ধাপ ৭-এর পরীক্ষায় কমপক্ষে ৮০% নম্বর পেয়ে পাস করুন!");
     if (tb.length < 40) return alert("⚠️ ধাপ ৮-এ Banglish-এ আপনার Teach Back লিখুন (কমপক্ষে ৪০ অক্ষর)!");
     if (hw.length < 15) return alert("⚠️ ধাপ ১০-এর Homework সম্পন্ন করুন!");
-    c.tb = tb; c.hw = hw; c.done = true;
+
+    c.tb = tb;
+    c.hw = hw;
+    c.done = true;
     const nxt = chapters.find(x => x.id === id + 1);
-    if (nxt) { nxt.unlocked = true; saveBook(); alert(`🏆 অভিনন্দন! "${nxt.title}" আনলক হয়েছে!`); openChap(nxt.id); }
-    else { saveBook(); alert("🎓 অসাধারণ! আপনি সম্পূর্ণ AI Trading Master eBook-এর সব ৮টি Phase সফলভাবে সম্পন্ন করেছেন!"); nav('p-rep', document.getElementById('t-rep')); }
+    if (nxt) {
+        nxt.unlocked = true;
+        saveBook();
+        alert(`🏆 অভিনন্দন! "${nxt.title}" আনলক হয়েছে!`);
+        openChap(nxt.id);
+    } else {
+        saveBook();
+        alert("🎓 অসাধারণ! আপনি সম্পূর্ণ AI Trading Master eBook-এর সব ৮টি Phase সফলভাবে সম্পন্ন করেছেন!");
+        nav('p-rep', document.getElementById('t-rep'));
+    }
 }
 
 function renderRep() {
     const done = chapters.filter(x => x.done);
     const avg = done.length ? Math.round(done.reduce((a, b) => a + b.score, 0) / done.length) : 0;
-    document.getElementById('rep-box').innerHTML = `<p>📖 <strong>সম্পন্ন অধ্যায়:</strong> ${done.length} / ${chapters.length} টি</p><p>🎯 <strong>গড় পরীক্ষার নম্বর:</strong> ${avg}%</p><p>🏅 <strong>স্টুডেন্ট র‍্যাঙ্ক:</strong> ${done.length === 8 ? '🎓 Graduated Pro-Advanced Trader' : (done.length >= 4 ? '📈 Intermediate Analyst' : '🌱 Beginner Learner')}</p>`;
+    document.getElementById('rep-box').innerHTML = `
+        <p>📖 <strong>সম্পন্ন অধ্যায়:</strong> ${done.length} / ${chapters.length} টি</p>
+        <p>🎯 <strong>গড় পরীক্ষার নম্বর:</strong> ${avg}%</p>
+        <p>🏅 <strong>স্টুডেন্ট র‍্যাঙ্ক:</strong> ${done.length === 8 ? '🎓 Graduated Pro-Advanced Trader' : (done.length >= 4 ? '📈 Intermediate Analyst' : '🌱 Beginner Learner')}</p>
+    `;
 }
 
 function dlBackup() {
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([JSON.stringify(chapters)], { type: 'application/json' }));
-    a.download = 'trading-master-ebook-backup.json'; a.click();
+    a.download = 'trading-master-ebook-backup.json';
+    a.click();
 }
 
 function ulBackup(e) {
     const r = new FileReader();
-    r.onload = ev => { chapters = JSON.parse(ev.target.result); saveBook(); renderTOC(); alert("✅ ব্যাকআপ রিস্টোর সফল হয়েছে!"); };
+    r.onload = ev => {
+        chapters = JSON.parse(ev.target.result);
+        saveBook();
+        renderTOC();
+        alert("✅ ব্যাকআপ রিস্টোর সফল হয়েছে!");
+    };
     r.readAsText(e.target.files);
 }
 
