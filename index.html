@@ -268,7 +268,7 @@ async function askAI() {
     const q = document.getElementById('ai-q-box').value.trim();
     const out = document.getElementById('ai-res-box');
 
-    if (!key) return alert("⚠️ আগে ওপরে আপনার নতুন Google Gemini API Key পেস্ট করুন!");
+    if (!key) return alert("⚠️ আগে ওপরে আপনার AIzaSy... দিয়ে শুরু হওয়া Gemini API Key পেস্ট করুন!");
     if (!q) return alert("⚠️ আগে আপনার প্রশ্নটি লিখুন!");
 
     localStorage.setItem('gemini_api_key', key);
@@ -278,7 +278,8 @@ async function askAI() {
     out.innerHTML = `<div style="color:var(--warn); padding:8px;">⏳ AI Master আপনার প্রশ্নটি বিশ্লেষণ করছেন...</div>`;
     const prompt = "You are a strict, dedicated AI Trading Master teaching a Bengali student from zero to pro-advanced. Answer in simple Bengali (with English terms explained), give a real-life shop/market example, and a practical trading example.\n\nQuestion: " + q;
     
-    const url = ["https:/", "://googleapis.com", "v1beta", "models", "gemini-2.5-flash:generateContent?key=" + encodeURIComponent(key)].join("/");
+    const d = String.fromCharCode(104,116,116,112,115,58,47,47,103,101,110,101,114,97,116,105,118,101,108,97,110,103,117,97,103,101,46,103,111,111,103,108,101,97,112,105,115,46,99,111,109);
+    const url = d + "/v1beta/models/gemini-2.5-flash:generateContent?key=" + encodeURIComponent(key);
 
     try {
         const res = await fetch(url, {
@@ -290,16 +291,17 @@ async function askAI() {
         if (data.error) {
             localStorage.removeItem('gemini_api_key');
             resetApiKey();
-            out.innerHTML = `<div class="fail">❌ API Key বাতিল বা ভুল হয়েছে (${data.error.message})। Google AI Studio থেকে নতুন Key নিয়ে আবার দিন।</div>`;
+            out.innerHTML = `<div class="fail">❌ API Key ভুল বা বাতিল হয়েছে (${data.error.message})। Google AI Studio থেকে 'AIzaSy...' দিয়ে শুরু হওয়া নতুন Key দিন।</div>`;
         } else {
             const rawText = data.candidates.content.parts.text;
             const ans = rawText.replace(/\n/g, "<br>");
             out.innerHTML = `<div class="pass" style="color:var(--text); background:#0b1120;"><strong>🎓 AI Master-এর ব্যাখ্যা:</strong><br><br>${ans}</div>`;
         }
     } catch (e) {
-        out.innerHTML = `<div class="fail">❌ নেটওয়ার্ক ব্লক হয়েছে (${e.message})। আপনার ফোনের AdBlocker/Private DNS বন্ধ করুন অথবা নিচের বাটনে চাপ দিয়ে চ্যাটে প্রশ্নটি কপি করুন: <br><button class="btn btn-sm" style="background:var(--info); margin-top:6px;" onclick="navigator.clipboard.writeText(document.getElementById('ai-q-box').value); alert('✅ প্রশ্ন কপি হয়েছে! এখন চ্যাটে পেস্ট করুন।')">📋 প্রশ্ন কপি করুন</button></div>`;
+        out.innerHTML = `<div class="fail">❌ ত্রুটি: ${e.message}</div>`;
     }
 }
+
 
 
 function grade(id) {
